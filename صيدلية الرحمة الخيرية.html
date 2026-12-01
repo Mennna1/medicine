@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صيدلية الرحمة الخيرية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2258%22%20fill%3D%22%230a4d3a%22%20stroke%3D%22%23e6c46a%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M60%2077C31%2060%2028%2043%2037%2033c7-8%2018-6%2023%203%205-9%2016-11%2023-3%209%2010%206%2027-23%2044z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M55.5%2037h9v9.500h9.500v9H64.500V65h-9v-9.500H46v-9h9.500z%22%20fill%3D%22%230d6b50%22/%3E%3Cpath%20d%3D%22M17%2063c1%2024%2019%2040%2040%2040%200-11-6-16-16-19-11-4-18-10-24-21zM103%2063c-1%2024-19%2040-40%2040%200-11%206-16%2016-19%2011-4%2018-10%2024-21z%22%20fill%3D%22%23e6c46a%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f2; --panel:#fff; --ink:#132e2a; --muted:#556d68; --line:#d3dfdc;
+  --green:#0d6b50; --green-soft:#dcefe7; --in:#1c5a9c; --out:#8a4b08;
+  --bad:#a8261e; --bad-soft:#fbe5e3; --warn:#7a5600; --warn-soft:#fdf0c8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3{font-family:Alexandria,"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.4;margin:0}
+h2{font-size:1.45rem} h3{font-size:1.05rem}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+[hidden]{display:none!important}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside{background:var(--green);color:#fff;padding:20px 12px}
+.side{position:sticky;top:20px}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px 18px}
+.brand svg{flex:none}
+.brand h1{font-size:1.05rem}
+.brand p{margin:0;font-size:.82rem;opacity:.85}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{background:none;border:0;color:#fff;text-align:right;padding:10px 12px;border-radius:8px;cursor:pointer}
+nav button:hover{background:rgba(255,255,255,.12)}
+nav button[aria-current=page]{background:#fff;color:var(--green);font-weight:600}
+main{padding:24px clamp(14px,3vw,36px) 60px;max-width:1150px;width:100%}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.btn{background:var(--green);color:#fff;border:1px solid var(--green);border-radius:8px;padding:8px 18px;cursor:pointer;font-weight:600}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sec{background:var(--panel);color:var(--green)}
+.btn.in{background:var(--in);border-color:var(--in)}
+.btn.out{background:var(--out);border-color:var(--out)}
+.btn.bad{background:var(--panel);color:var(--bad);border-color:var(--bad)}
+.btn.sm{padding:3px 11px;font-size:.88rem}
+.banner{padding:10px 14px;border-radius:8px;background:var(--warn-soft);color:var(--warn);margin-bottom:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.panel>h3{margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:start}
+label{display:block;font-size:.9rem;color:var(--muted);font-weight:500}
+input,select,textarea{display:block;width:100%;margin-top:3px;padding:8px 10px;border:1px solid #b4c7c2;border-radius:8px;background:#fff;min-width:0}
+.exp{display:flex;gap:6px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.msg{margin:10px 0 0;color:var(--bad);font-weight:500}
+.msg.ok{color:var(--green)}
+.hint{margin:8px 0 0;color:var(--muted);font-size:.9rem}
+.combo{position:relative}
+.combo ul{position:absolute;z-index:20;inset-inline:0;top:100%;margin:2px 0 0;padding:4px;list-style:none;background:#fff;border:1px solid var(--green);border-radius:8px;max-height:250px;overflow:auto;box-shadow:0 8px 22px rgba(10,50,40,.18)}
+.combo li{padding:7px 9px;border-radius:6px;cursor:pointer;color:var(--ink);font-weight:400}
+.combo li:hover,.combo li[aria-selected=true]{background:var(--green-soft)}
+.combo li small{display:block;color:var(--muted)}
+/* الرئيسية */
+.hero{background:#0a4d3a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23e6c46a' stroke-opacity='.17'%3E%3Cpath d='M16 16h32v32H16zM32 9.4 54.6 32 32 54.6 9.4 32zM0 32h9.4M54.6 32H64M32 0v9.4M32 54.6V64'/%3E%3C/svg%3E");color:#fff;border-radius:200px 200px 16px 16px;border-bottom:6px solid #e6c46a;padding:52px 24px 30px;text-align:center}
+.aya{font-family:Amiri,"Traditional Arabic",serif;line-height:2.1;margin:0}
+.hero .aya{font-size:clamp(1.7rem,4.2vw,2.9rem);font-weight:700;text-shadow:0 2px 10px #0a4d3a}
+.hero .logo{width:112px;height:112px}
+.hero cite{display:block;font-style:normal;color:#f2d98f;margin-bottom:18px}
+.hero p.lead{max-width:520px;margin:0 auto 18px;background:#0a4d3a}
+.hero .actions{justify-content:center}
+.hero .btn{background:#e6c46a;border-color:#e6c46a;color:#17352b}
+.hero .btn.sec{background:#0a4d3a;color:#fff;border-color:#fff}
+.impact{display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px;text-align:center;padding:18px 0 22px}
+.impact b{display:block;font:700 2rem/1.3 Alexandria,Tahoma,sans-serif;color:var(--green)}
+.virtues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.virtues figure{margin:0;padding:14px 0;border-top:1px solid var(--line)}
+.virtues blockquote{margin:0;font-size:1.4rem}
+.virtues figcaption{color:var(--muted);font-size:.88rem;margin-top:4px}
+.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.guide ul{margin:6px 0 0;padding-inline-start:20px}
+@media (max-width:760px){.virtues,.guide{grid-template-columns:1fr}.guide>div+div{margin-top:14px}.hero{border-radius:90px 90px 14px 14px;padding:42px 16px 24px}}
+.rxbox{margin-top:14px}
+.rxbox>span{display:block;font-size:.9rem;color:var(--muted);font-weight:500}
+.rxbox .actions{margin-top:6px}
+.filebtn{display:inline-block;color:var(--green);position:relative;font-weight:600;font-size:1rem}
+.filebtn input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.filebtn:focus-within{outline:3px solid #e0a100;outline-offset:2px}
+.rximg{display:block;max-width:100%;border:1px solid var(--line);border-radius:8px;margin:10px 0}
+#rxPrev .rximg{max-height:260px}
+/* expiry shelf */
+.shelf{display:flex;gap:4px;margin-bottom:6px}
+.shelf button{flex:1 1 0;min-width:0;border:0;border-bottom:6px solid;border-radius:10px 10px 3px 3px;padding:10px 12px;text-align:right;cursor:pointer;background:var(--panel)}
+.shelf b{display:block;font:700 1.6rem/1.3 Alexandria,Tahoma,sans-serif}
+.shelf span{display:block;font-size:.85rem}
+.shelf .s-expired{border-color:var(--bad);color:var(--bad)}
+.shelf .s-soon{border-color:#d89a00;color:var(--warn)}
+.shelf .s-mid{border-color:#4f9bb0;color:#1d5b6e}
+.shelf .s-good{border-color:var(--green);color:var(--green)}
+.shelf button[aria-pressed=true]{background:var(--ink);color:#fff}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f6f9f8;color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--muted)}
+.num{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:0 9px;border-radius:99px;font-size:.82rem;font-weight:600;background:var(--green-soft);color:var(--green);white-space:nowrap;margin:0 0 2px 4px}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.in{background:#e0ecf9;color:var(--in)}
+.tag.out{background:#f9ebdc;color:var(--out)}
+tr.void td{opacity:.55;text-decoration:line-through}
+tr.void td:last-child{opacity:1;text-decoration:none}
+.empty{padding:34px 18px;text-align:center;color:var(--muted)}
+dialog{border:0;border-radius:14px;padding:0;width:min(680px,94vw);max-height:90vh;color:var(--ink)}
+dialog::backdrop{background:rgba(8,32,27,.55)}
+.dlg{padding:20px}
+.dlg h3{margin-bottom:12px}
+.dlg .scroll{margin-bottom:12px}
+@media (max-width:760px){
+  .app{display:block}
+  aside{padding:12px}
+  .side{position:static}
+  .brand{padding-bottom:10px}
+  nav{flex-direction:row;overflow-x:auto}
+  nav button{white-space:nowrap;flex:none}
+  .shelf{flex-wrap:wrap}
+  .shelf button{flex-basis:calc(50% - 4px)}
+  .filters{grid-template-columns:1fr}
+  th,td{padding:8px}
+}
+@media print{body:has(dialog[open]) .app{display:none}dialog{position:static;width:100%;max-height:none}aside,.actions,.btn,.filters,.shelf,.banner{display:none!important}.app{display:block}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside><div class="side">
+  <div class="brand">
+    <svg class="logo" width="60" height="60" viewBox="0 0 120 120" role="img" aria-label="شعار صيدلية الرحمة الخيرية"><circle cx="60" cy="60" r="58" fill="#0a4d3a" stroke="#e6c46a" stroke-width="4"/><path d="M60 77C31 60 28 43 37 33c7-8 18-6 23 3 5-9 16-11 23-3 9 10 6 27-23 44z" fill="#fff"/><path d="M55.5 37h9v9.500h9.500v9H64.500V65h-9v-9.500H46v-9h9.500z" fill="#0d6b50"/><path d="M17 63c1 24 19 40 40 40 0-11-6-16-16-19-11-4-18-10-24-21zM103 63c-1 24-19 40-40 40 0-11 6-16 16-19 11-4 18-10 24-21z" fill="#e6c46a"/></svg>
+    <div><h1>صيدلية الرحمة الخيرية</h1><p>أدوية ومعدات طبية بالمجان</p></div>
+  </div>
+  <nav id="nav"></nav>
+</div></aside>
+<main>
+  <div class="banner" id="banner" role="status">جارٍ تحميل البيانات…</div>
+  <div id="view"></div>
+</main>
+</div>
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script>
+"use strict";
+const FORMS=["أقراص","كبسولات","شراب","حقن","أمبولات","مرهم / كريم","قطرة","بخاخ","لبوس","فوار / أكياس","محلول","أخرى"];
+const EQUIP=["كرسي متحرك","عكاز / مشاية","سرير / مرتبة طبية","جهاز ضغط","جهاز سكر","جهاز استنشاق (نيبولايزر)","أجهزة أكسجين","مستلزمات استهلاكية","معدات أخرى"];
+const isEquip=m=>m?.kind==="equip";
+const UNITS=["علبة","شريط","زجاجة","أمبول","فيال","أنبوبة","كيس","قرص","قطعة","جهاز"];
+const TYPES={in:{name:"إضافة (وارد)",short:"وارد",cls:"in"},out:{name:"صرف (منصرف)",short:"منصرف",cls:"out"},waste:{name:"إتلاف",short:"إتلاف",cls:"bad"}};
+const SOON_DAYS=90, MID_DAYS=180;
+
+const S={meds:new Map(),moves:new Map(),ready:false,canWrite:false,view:"home",
+  draft:{in:[],out:[]},rx:null,rxBusy:false,stockQ:"",stockF:"all",stockK:"all",logQ:"",logT:"all",logFrom:"",logTo:""};
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const digits=s=>String(s??"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+const norm=s=>digits(s).toLowerCase().replace(/[ً-ٟـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/\s+/g," ").trim();
+const qty=v=>{const s=digits(v).trim();return /^\d+$/.test(s)&&+s>0&&+s<=1000000?+s:null};
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const expText=e=>/^\d{4}-\d{2}$/.test(e)?e.slice(5,7)+"/"+e.slice(0,4):"—";
+/* العبوة صالحة حتى آخر يوم في شهر الانتهاء */
+function daysLeft(e){if(!e)return Infinity;const [y,m]=e.split("-").map(Number);const n=new Date();
+  return Math.round((new Date(y,m,0)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)}
+function bucket(e){if(!e)return "none";const d=daysLeft(e);return d<0?"expired":d<=SOON_DAYS?"soon":d<=MID_DAYS?"mid":"good"}
+const expTag=e=>{if(!e)return '<span class="tag">بدون تاريخ صلاحية</span>';const b=bucket(e);return `<span class="tag ${b==="expired"?"bad":b==="soon"?"warn":""}">${expText(e)}${b==="expired"?" منتهي":b==="soon"?" قريب":""}</span>`};
+const medTitle=m=>m?[m.name,m.strength].filter(Boolean).join(" "):"صنف محذوف";
+const medSub=m=>m?[m.generic,m.form].filter(Boolean).join("، "):"";
+const moves=()=>[...S.moves.values()].sort((a,b)=>(b.date+b.ts).localeCompare(a.date+a.ts)||b.ts-a.ts);
+
+/* رصيد كل صنف مقسّم حسب شهر الانتهاء */
+function stock(){
+  const map=new Map();
+  for(const v of S.moves.values()){
+    if(v.void)continue;
+    const sign=v.type==="in"?1:-1;
+    for(const l of v.lines){
+      if(!map.has(l.m))map.set(l.m,new Map());
+      const lots=map.get(l.m);
+      lots.set(l.exp,(lots.get(l.exp)||0)+sign*l.q);
+    }
+  }
+  return map;
+}
+function medStock(id,st=stock()){
+  const lots=[...(st.get(id)||[])].filter(([,q])=>q!==0).sort((a,b)=>(a[0]||"9999").localeCompare(b[0]||"9999"));
+  let total=0,usable=0,expired=0;
+  for(const [e,q] of lots){total+=q;if(daysLeft(e)<0)expired+=q;else usable+=q}
+  return {lots,total,usable,expired};
+}
+/* الصرف من الأقرب انتهاءً أولاً مع استبعاد المنتهي */
+function allocate(medId,need,st){
+  const out=[];
+  for(const [e,q] of medStock(medId,st).lots){
+    if(need<=0)break;
+    if(q<=0||daysLeft(e)<0)continue;
+    const take=Math.min(q,need);out.push({m:medId,q:take,exp:e});need-=take;
+  }
+  return need>0?null:out;
+}
+
+/* ---------- storage ---------- */
+let store=null;
+const isImg=v=>typeof v==="string"&&v.length<250000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(v);
+/* صور النسخة المحلية في IndexedDB لأن مساحة localStorage صغيرة */
+async function rxTx(mode,fn){
+  const d=await new Promise((res,rej)=>{const r=indexedDB.open("al-rahma-rx",1);r.onupgradeneeded=()=>r.result.createObjectStore("rx");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+  return new Promise((res,rej)=>{const t=d.transaction("rx",mode),q=fn(t.objectStore("rx"));t.oncomplete=()=>{d.close();res(q.result)};t.onabort=()=>{d.close();rej(t.error)}});
+}
+function localStore(){
+  const KEY="donation-pharmacy-v1";
+  const read=()=>{const raw=localStorage.getItem(KEY);return raw?JSON.parse(raw):{meds:{},moves:{}}};
+  const load=d=>{S.meds=new Map(Object.entries(d.meds).filter(([k,m])=>isId(k)&&validMed(m)));S.moves=new Map(Object.entries(d.moves).filter(([k,v])=>isId(k)&&validMove(v)))};
+  const change=fn=>{const d=read();fn(d);localStorage.setItem(KEY,JSON.stringify(d));load(d);refresh()};
+  load(read());
+  addEventListener("storage",()=>{load(read());refresh()});
+  return {
+    put:async(c,id,body)=>change(d=>{d[c][id]=body}),
+    del:async(c,id)=>change(d=>{delete d[c][id]}),
+    putImg:(id,img)=>rxTx("readwrite",o=>o.put(img,id)),
+    getImg:id=>rxTx("readonly",o=>o.get(id))
+  };
+}
+function dbStore(db,onReady,onFail){
+  const got={meds:false,moves:false};
+  const mark=c=>{got[c]=true;if(got.meds&&got.moves)onReady()};
+  db.collection("meds").limit(1000).onSnapshot(s=>{
+    S.meds=new Map(s.docs.filter(d=>validMed(d.data())).map(d=>[d.id,d.data()]));
+    if(!s.metadata.fromCache)mark("meds");refresh();
+  },onFail);
+  let olderStarted=false;
+  const keep=d=>{if(validMove(d.data()))S.moves.set(d.id,d.data())};
+  const recent=db.collection("moves").orderBy("ts","desc").limit(1000);
+  recent.onSnapshot(async s=>{
+    for(const d of s.docs)keep(d);
+    if(s.metadata.fromCache){refresh();return}
+    if(!olderStarted){
+      olderStarted=true;
+      try{
+        let page=s;
+        while(page.size===1000){
+          const last=page.docs[page.docs.length-1].data().ts;
+          page=await db.collection("moves").where("ts","<",last).orderBy("ts","desc").limit(1000).get();
+          for(const d of page.docs)keep(d);
+        }
+        mark("moves");
+      }catch(e){onFail(e)}
+    }
+    refresh();
+  },onFail);
+  return {
+    put:async(c,id,body)=>{await db.doc(c+"/"+id).set(body);S[c].set(id,body);refresh()},
+    del:async(c,id)=>{await db.doc(c+"/"+id).delete();S[c].delete(id);refresh()},
+    putImg:(id,img)=>db.doc("rx/"+id).set({img}),
+    getImg:async id=>(await db.doc("rx/"+id).get()).data()?.img
+  };
+}
+function banner(text){const b=$("#banner");b.hidden=!text;b.textContent=text||""}
+async function start(){
+  render();
+  if(!window.claude){
+    try{store=localStore();S.ready=true;S.canWrite=true;
+      banner("البيانات محفوظة على هذا المتصفح وهذا الجهاز فقط. نزّل نسخة احتياطية بانتظام من صفحة التقارير.");
+    }catch(e){banner("المتصفح لا يسمح بحفظ البيانات. افتح البرنامج في متصفح آخر.")}
+    render();return;
+  }
+  const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+  if(!db){banner("تعذّر الاتصال بقاعدة البيانات. تأكد من تسجيل الدخول ثم أعد فتح الصفحة.");return}
+  const can=user?await user.can("data.write"):null;
+  const timer=setTimeout(()=>banner("البيانات لم تصل بعد. تحقق من اتصال الإنترنت."),10000);
+  store=dbStore(db,()=>{
+    clearTimeout(timer);S.ready=true;S.canWrite=can!==false;
+    banner(S.canWrite?"":"حسابك لا يملك صلاحية التسجيل. اطلب من صاحب البرنامج صلاحية المساهم.");refresh();
+  },()=>{clearTimeout(timer);S.ready=false;S.canWrite=false;banner("تعذّرت قراءة البيانات. أعد فتح الصفحة.");refresh()});
+}
+function errText(e){return e&&e.code==="quota_exceeded"?"امتلأت مساحة قاعدة البيانات. نزّل نسخة احتياطية وتواصل مع مسؤول البرنامج.":"لم يتم الحفظ. تحقق من الاتصال والصلاحية ثم حاول مرة أخرى."}
+
+/* ---------- UI pieces ---------- */
+function say(el,text,ok){if(!el)return;el.textContent=text;el.className="msg"+(ok?" ok":"")}
+function openDlg(html){$("#dlgBody").innerHTML=html;const d=$("#dlg");if(!d.open)d.showModal()}
+function closeDlg(){$("#dlg").close()}
+$("#dlg").addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeDlg()});
+
+/* قائمة بحث عن صنف */
+function combo(input,onPick){
+  const box=input.closest(".combo"),ul=$("ul",box);let items=[],i=0;
+  const close=()=>{ul.hidden=true;input.setAttribute("aria-expanded","false")};
+  const draw=()=>{
+    const q=norm(input.value),st=stock();
+    items=[...S.meds.entries()].filter(([,m])=>norm([m.name,m.strength,m.generic,m.code].join(" ")).includes(q))
+      .sort((a,b)=>a[1].name.localeCompare(b[1].name,"ar")).slice(0,30);
+    i=Math.min(i,Math.max(items.length-1,0));
+    ul.innerHTML=items.length?items.map(([id,m],n)=>`<li role="option" data-id="${esc(id)}" aria-selected="${n===i}">${esc(medTitle(m))}<small>${esc(medSub(m))} — المتاح ${medStock(id,st).usable} ${esc(m.unit)}</small></li>`).join(""):"<li>لا يوجد صنف بهذا الاسم</li>";
+    ul.hidden=false;input.setAttribute("aria-expanded","true");
+  };
+  const pick=id=>{const m=S.meds.get(id);if(!m)return;input.value=medTitle(m);input.dataset.id=id;close();onPick(id)};
+  input.addEventListener("input",()=>{delete input.dataset.id;i=0;draw();onPick(null)});
+  input.addEventListener("focus",()=>{if(!input.dataset.id)draw()});
+  input.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!==input)close()},180));
+  input.addEventListener("keydown",e=>{
+    if(ul.hidden)return;
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();i=(i+(e.key==="ArrowDown"?1:-1)+items.length)%(items.length||1);draw()}
+    else if(e.key==="Enter"){e.preventDefault();if(items[i])pick(items[i][0])}
+    else if(e.key==="Escape")close();
+  });
+  ul.addEventListener("pointerdown",e=>e.preventDefault());
+  ul.addEventListener("click",e=>{const li=e.target.closest("li[data-id]");if(li)pick(li.dataset.id)});
+  return {pick};
+}
+const comboHTML=`<label class="combo">الصنف<input id="medPick" autocomplete="off" role="combobox" aria-expanded="false" placeholder="اكتب اسم الدواء أو المعدة"><ul role="listbox" hidden></ul></label>`;
+
+function medForm(id,after){
+  const m=S.meds.get(id)||{kind:"med",unit:"علبة",form:"أقراص",min:0};
+  const used=!!id&&[...S.moves.values()].some(v=>v.lines.some(l=>l.m===id));
+  const opts=(list,sel)=>list.map(v=>`<option ${v===sel?"selected":""}>${v}</option>`).join("");
+  openDlg(`<h3>${id?"تعديل صنف":"إضافة صنف جديد"}</h3><form id="medF" novalidate>
+  <div class="grid">
+    <label>نوع الصنف<select name="kind" ${used?"disabled":""}><option value="med">دواء</option><option value="equip" ${isEquip(m)?"selected":""}>معدة أو مستلزم طبي</option></select></label>
+    <label><span data-l="name"></span><input name="name" maxlength="100" value="${esc(m.name)}"></label>
+    <label><span data-l="generic"></span><input name="generic" maxlength="100" value="${esc(m.generic)}"></label>
+    <label><span data-l="strength"></span><input name="strength" maxlength="40" value="${esc(m.strength)}"></label>
+    <label><span data-l="form"></span><select name="form">${opts(isEquip(m)?EQUIP:FORMS,m.form)}</select></label>
+    <label>وحدة العد<select name="unit">${opts(UNITS,m.unit)}</select></label>
+    <label>الحد الأدنى للتنبيه<input name="min" inputmode="numeric" value="${esc(m.min||0)}"></label>
+    <label>مكان التخزين (الرف)<input name="shelf" maxlength="40" value="${esc(m.shelf)}"></label>
+    <label>الباركود أو الكود<input name="code" maxlength="40" value="${esc(m.code)}"></label>
+  </div><p class="msg" role="alert"></p>
+  <div class="actions"><button class="btn" type="submit">حفظ الصنف</button><button class="btn sec" type="button" data-close>إلغاء</button></div></form>`);
+  const kindEl=$("#medF [name=kind]");
+  const labels=()=>{const q=kindEl.value==="equip",t=q?{name:"اسم المعدة أو المستلزم",generic:"الماركة",strength:"المقاس أو الموديل",form:"الفئة"}:{name:"اسم الدواء (التجاري)",generic:"المادة الفعالة",strength:"التركيز",form:"الشكل الدوائي"};
+    for(const k in t)$(`#medF [data-l=${k}]`).textContent=t[k]};
+  kindEl.addEventListener("change",()=>{const q=kindEl.value==="equip";$("#medF [name=form]").innerHTML=opts(q?EQUIP:FORMS);$("#medF [name=unit]").value=q?"قطعة":"علبة";labels()});
+  labels();
+  $("#medF").addEventListener("submit",async e=>{
+    e.preventDefault();const f=e.target,msg=$(".msg",f),g=k=>f.elements[k].value.trim();
+    if(!S.canWrite)return say(msg,"لا يمكن الحفظ الآن.");
+    if(!g("name"))return say(msg,"اكتب اسم الصنف.");
+    const min=digits(g("min")||"0");
+    if(!/^\d+$/.test(min))return say(msg,"الحد الأدنى يجب أن يكون رقماً.");
+    const body={kind:g("kind"),name:g("name"),generic:g("generic"),strength:g("strength"),form:g("form"),unit:g("unit"),min:+min,shelf:g("shelf"),code:g("code"),ts:m.ts||Date.now()};
+    const key=b=>norm([b.name,b.strength,b.form].join("|"));
+    if([...S.meds].some(([k,x])=>k!==id&&key(x)===key(body)))return say(msg,"هذا الصنف مسجل من قبل بنفس الاسم والتركيز والشكل.");
+    const newId=id||uid();const btn=$("[type=submit]",f);btn.disabled=true;
+    try{await store.put("meds",newId,body);closeDlg();after&&after(newId)}catch(err){btn.disabled=false;say(msg,errText(err))}
+  });
+}
+
+function table(head,rows,empty){
+  return rows.length?`<div class="scroll"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`:`<div class="panel empty">${empty}</div>`;
+}
+
+/* ---------- صورة الروشتة ---------- */
+async function shrink(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=new Image();img.src=url;await img.decode();
+    for(let side=1400;side>=600;side-=200){
+      const k=Math.min(1,side/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k));
+      const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+      for(const q of [.82,.68,.55]){const out=c.toDataURL("image/jpeg",q);if(out.length<200000)return out}
+    }
+    throw new Error("too large");
+  }finally{URL.revokeObjectURL(url)}
+}
+function rxPreview(){
+  const box=$("#rxPrev");if(!box)return;
+  box.innerHTML=S.rx?`<img class="rximg" src="${S.rx}" alt="صورة الروشتة المرفقة"><button class="btn bad sm" type="button" id="rxDrop">حذف الصورة</button>`:"";
+  $("#rxDrop")?.addEventListener("click",()=>{S.rx=null;rxPreview();say($("#rxMsg"),"")});
+}
+async function rxPick(input){
+  const file=input.files[0],msg=$("#rxMsg");input.value="";if(!file)return;
+  S.rxBusy=true;say(msg,"جارٍ تجهيز الصورة…",true);
+  try{const img=await shrink(file);if($("#rxMsg")!==msg)return;S.rx=img;say(msg,"أُرفقت الصورة. تأكد أن الكتابة واضحة.",true);rxPreview()}
+  catch(e){say(msg,"تعذّرت قراءة الصورة. التقط صورة أخرى بصيغة JPG أو PNG.")}
+  finally{S.rxBusy=false}
+}
+async function rxView(id){
+  const v=S.moves.get(id);if(!v)return;
+  openDlg(`<h3>روشتة ${esc(v.party)}، ${esc(v.date)}</h3><div id="rxShow"><p class="hint">جارٍ تحميل الصورة…</p></div><div class="actions"><button class="btn" data-voucher="${esc(id)}">عرض الإذن</button><button class="btn sec" data-close>إغلاق</button></div>`);
+  const box=$("#rxShow");
+  try{const img=await store.getImg(id);box.innerHTML=isImg(img)?`<img class="rximg" src="${img}" alt="صورة الروشتة">`:'<p class="msg">الصورة غير موجودة على هذا الجهاز.</p>'}
+  catch(e){box.innerHTML='<p class="msg">تعذّر تحميل الصورة. حاول مرة أخرى.</p>'}
+}
+
+/* ---------- views ---------- */
+const VIEWS={};
+const HADITH_KURBA="مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً مِنْ كُرَبِ الدُّنْيَا، نَفَّسَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ يَوْمِ الْقِيَامَةِ";
+const virtue=(text,src,isAya)=>`<figure><blockquote class="aya">${isAya?`﴿ ${text} ﴾`:`«${text}»`}</blockquote><figcaption>${src}</figcaption></figure>`;
+VIEWS.home={label:"الرئيسية",
+  shell:()=>`<section class="hero">${$(".brand .logo").outerHTML}<p class="aya">﴿ وَمَنْ أَحْيَاهَا فَكَأَنَّمَا أَحْيَا النَّاسَ جَمِيعًا ﴾</p><cite>سورة المائدة، من الآية 32</cite>
+    <p class="lead">دواء زائد في بيتك أو جهاز طبي لم تعد تحتاجه قد يخفف عن مريض لا يقدر على ثمنه. تبرّع به ليصل إليه مجاناً.</p>
+    <div class="actions"><button class="btn" data-go="in">سجّل تبرعاً</button><button class="btn sec" data-go="out">صرف لمحتاج</button></div></section>
+  <div class="impact" id="impact"></div>
+  <div class="panel"><h3>فضل العطاء</h3><div class="virtues">
+    ${virtue("مَثَلُ الَّذِينَ يُنْفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنْبَتَتْ سَبْعَ سَنَابِلَ فِي كُلِّ سُنْبُلَةٍ مِائَةُ حَبَّةٍ ۗ وَاللَّهُ يُضَاعِفُ لِمَنْ يَشَاءُ ۗ وَاللَّهُ وَاسِعٌ عَلِيمٌ","سورة البقرة، الآية 261",true)}
+    ${virtue("لَنْ تَنَالُوا الْبِرَّ حَتَّىٰ تُنْفِقُوا مِمَّا تُحِبُّونَ","سورة آل عمران، من الآية 92",true)}
+    ${virtue(HADITH_KURBA,"حديث شريف، رواه مسلم (2699)")}
+    ${virtue("إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ","حديث شريف، رواه مسلم (1631)")}
+  </div></div>
+  <div class="panel"><h3>قبل أن تتبرع</h3><div class="guide">
+    <div><b>نستقبل</b><ul><li>دواءً ساري الصلاحية وتاريخه واضح</li><li>عبوة أو شريطاً سليماً عليه اسم الدواء</li><li>دواءً حُفظ بالطريقة المكتوبة على العبوة</li><li>معدات وأجهزة طبية نظيفة وتعمل، مثل الكراسي المتحركة وأجهزة الضغط</li></ul></div>
+    <div><b>لا نستقبل</b><ul><li>الأدوية المنتهية أو مجهولة التاريخ</li><li>الشراب والقطرات المفتوحة</li><li>أدوية الثلاجة التي لم تُحفظ مبردة</li><li>معدات مكسورة أو لا تعمل، ومستلزمات معقمة فُتحت عبوتها</li></ul></div></div></div>`,
+  update(){
+    const ok=[...S.moves.values()].filter(v=>!v.void),ins=ok.filter(v=>v.type==="in"),outs=ok.filter(v=>v.type==="out");
+    const units=ins.reduce((a,v)=>a+v.lines.reduce((x,l)=>x+l.q,0),0);
+    const people=new Set(outs.map(v=>norm(v.pid)||norm(v.party))).size;
+    $("#impact").innerHTML=S.ready?[[ins.length,"تبرع استقبلناه"],[units,"وحدة متبرع بها"],[people,"مستفيد صُرف له مجاناً"]].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join(""):"";
+  }
+};
+/* رسالة شكر للمتبرع بعد استلام تبرعه */
+function thanks(id){
+  const v=S.moves.get(id);if(!v)return;
+  const name=v.party&&v.party!=="فاعل خير"?` يا ${v.party}`:"";
+  const text=[`جزاك الله خيراً${name}.`,`استلمنا تبرعك بتاريخ ${v.date}:`,...v.lines.map(l=>`- ${medTitle(S.meds.get(l.m))}: ${l.q} ${S.meds.get(l.m)?.unit||""}`),"",`قال رسول الله ﷺ: «${HADITH_KURBA}» رواه مسلم.`,"","صيدلية الرحمة الخيرية، صرف مجاني للمحتاجين"].join("\n");
+  const phone=digits(v.pid).replace(/[\s-]/g,"").replace(/^(\+|00)?20/,"0");
+  const wa=/^01\d{9}$/.test(phone)?`https://wa.me/2${phone}?text=${encodeURIComponent(text)}`:"";
+  openDlg(`<h3>رسالة شكر للمتبرع</h3><label>نص الرسالة (يمكنك تعديله)<textarea id="thx" rows="11">${esc(text)}</textarea></label><p class="msg" role="status"></p>
+  <div class="actions"><button class="btn" id="copyThx">نسخ الرسالة</button>${wa?`<a class="btn sec" id="waThx" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(wa)}">إرسال بواتساب</a>`:""}<button class="btn sec" data-close>إغلاق</button></div>`);
+  $("#thx").addEventListener("input",e=>{const a=$("#waThx");if(a)a.href=`https://wa.me/2${phone}?text=${encodeURIComponent(e.target.value)}`});
+  $("#copyThx").addEventListener("click",async()=>{
+    const t=$("#thx"),m=$("#dlgBody .msg");
+    try{await navigator.clipboard.writeText(t.value);say(m,"تم نسخ الرسالة.",true)}
+    catch(e){t.select();say(m,"حُدد النص، انسخه من قائمة الهاتف أو بالضغط على Ctrl وC.",true)}
+  });
+}
+VIEWS.stock={label:"المخزن",
+  shell:()=>`<div class="head"><h2>رصيد المخزن</h2><div><button class="btn in" data-go="in">إضافة وارد</button> <button class="btn out" data-go="out">إذن صرف</button></div></div>
+    <div class="shelf" id="shelf"></div><p class="hint" style="margin:0 0 14px">عدد الوحدات حسب تاريخ الصلاحية. اضغط على خانة لعرض أصنافها.</p>
+    <div class="filters"><label>بحث<input id="stockQ" type="search" placeholder="الاسم أو المادة الفعالة أو الكود أو الرف" value="${esc(S.stockQ)}"></label>
+    <label>النوع<select id="stockK"><option value="all">أدوية ومعدات</option><option value="med">الأدوية</option><option value="equip">المعدات والمستلزمات</option></select></label>
+    <label>عرض<select id="stockF"><option value="all">كل الأصناف</option><option value="low">وصل للحد الأدنى</option><option value="zero">لا يوجد رصيد صالح</option><option value="expired">به كمية منتهية</option><option value="soon">ينتهي خلال 3 أشهر</option><option value="mid">ينتهي خلال 3 إلى 6 أشهر</option><option value="good">صلاحية أكثر من 6 أشهر</option></select></label></div><div id="stockT"></div>`,
+  bind:()=>{
+    $("#stockF").value=S.stockF;
+    $("#stockK").value=S.stockK;
+    $("#stockK").addEventListener("change",e=>{S.stockK=e.target.value;VIEWS.stock.update()});
+    $("#stockQ").addEventListener("input",e=>{S.stockQ=e.target.value;VIEWS.stock.update()});
+    $("#stockF").addEventListener("change",e=>{S.stockF=e.target.value;VIEWS.stock.update()});
+    $("#shelf").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;S.stockF=S.stockF===b.dataset.b?"all":b.dataset.b;$("#stockF").value=S.stockF;VIEWS.stock.update()});
+  },
+  update:()=>{
+    const st=stock(),sum={expired:0,soon:0,mid:0,good:0,none:0},q=norm(S.stockQ),rows=[];
+    for(const lots of st.values())for(const [e,n] of lots)if(n>0)sum[bucket(e)]+=n;
+    const L={expired:"منتهي، لا يُصرف",soon:"ينتهي خلال 3 أشهر",mid:"من 3 إلى 6 أشهر",good:"أكثر من 6 أشهر"};
+    $("#shelf").innerHTML=Object.keys(L).map(k=>`<button class="s-${k}" data-b="${k}" aria-pressed="${S.stockF===k}"><b>${sum[k]}</b><span>${L[k]}</span></button>`).join("");
+    for(const [id,m] of [...S.meds].sort((a,b)=>a[1].name.localeCompare(b[1].name,"ar"))){
+      const s=medStock(id,st),low=m.min>0&&s.usable<=m.min,f=S.stockF;
+      if(q&&!norm([m.name,m.strength,m.generic,m.code,m.shelf].join(" ")).includes(q))continue;
+      if(S.stockK!=="all"&&(isEquip(m)?"equip":"med")!==S.stockK)continue;
+      if(f==="low"&&!low||f==="zero"&&s.usable>0)continue;
+      if(["expired","soon","mid","good"].includes(f)&&!s.lots.some(([e,n])=>n>0&&bucket(e)===f))continue;
+      rows.push(`<tr><td><b>${esc(medTitle(m))}</b><small>${esc(medSub(m))}</small>${isEquip(m)?'<span class="tag in">معدات طبية</span>':""}</td>
+      <td class="num">${s.usable} ${esc(m.unit)}${s.expired>0?`<small style="color:var(--bad)">منتهي: ${s.expired}</small>`:""}</td>
+      <td>${s.lots.map(([e,n])=>n<0?`<span class="tag bad">عجز ${-n} (${expText(e)})</span>`:expTag(e)).join("")||"—"}</td>
+      <td>${s.usable<=0?'<span class="tag bad">نفد</span>':low?'<span class="tag warn">رصيد منخفض</span>':'<span class="tag">متاح</span>'}</td>
+      <td>${esc(m.shelf||"—")}</td><td><button class="btn sec sm" data-card="${esc(id)}">التفاصيل</button></td></tr>`);
+    }
+    $("#stockT").innerHTML=table(["الصنف","الرصيد الصالح","تواريخ الصلاحية","الحالة","الرف",""],rows,
+      !S.ready?"في انتظار البيانات…":S.meds.size?"لا توجد أصناف تطابق البحث.":'المخزن فارغ. ابدأ بتسجيل أول تبرع.<div class="actions" style="justify-content:center"><button class="btn in" data-go="in">إضافة وارد</button></div>');
+  }
+};
+
+function voucherView(type){
+  const isIn=type==="in";
+  const years=()=>{const y=new Date().getFullYear();return Array.from({length:12},(_,i)=>`<option>${y+i}</option>`).join("")};
+  return {label:isIn?"إذن إضافة":"إذن صرف",
+  shell:()=>`<div class="head"><h2>${isIn?"إذن إضافة (وارد من التبرعات)":"إذن صرف مجاني"}</h2></div>
+  <div class="panel"><h3>${isIn?"بيانات المتبرع":"بيانات المستفيد"}</h3><div class="grid">
+    <label>التاريخ<input id="vDate" type="date" value="${today()}" max="${today()}"></label>
+    ${isIn?`<label>اسم المتبرع<input id="vParty" maxlength="100" placeholder="اتركه فارغاً لفاعل خير"></label><label>هاتف المتبرع<input id="vPid" maxlength="30" inputmode="tel"></label>`
+    :`<label>اسم المستفيد<input id="vParty" maxlength="100"></label><label>الرقم القومي أو الهاتف<input id="vPid" maxlength="30" inputmode="numeric"></label><label>الطبيب أو رقم الروشتة<input id="vRx" maxlength="100"></label>`}
+    <label>${isIn?"المستلم":"القائم بالصرف"}<input id="vBy" maxlength="60"></label>
+    <label>ملاحظات<input id="vNote" maxlength="300"></label></div>
+    ${isIn?"":`<div class="rxbox"><span>صورة الروشتة</span><div class="actions">
+      <label class="btn sec filebtn">تصوير الروشتة<input class="rxFile" type="file" accept="image/*" capture="environment"></label>
+      <label class="btn sec filebtn">اختيار صورة محفوظة<input class="rxFile" type="file" accept="image/*"></label></div>
+      <p class="msg" id="rxMsg" role="status"></p><div id="rxPrev"></div></div>`}
+    <div id="history"></div></div>
+  <div class="panel"><h3>الأدوية والمعدات</h3><div class="grid">${comboHTML}
+    <label>الكمية<input id="lQty" inputmode="numeric"></label>
+    ${isIn?`<div><label for="lM" id="expLabel">تاريخ انتهاء الصلاحية</label><div class="exp"><select id="lM" aria-label="شهر الانتهاء"><option value="">الشهر</option>${Array.from({length:12},(_,i)=>`<option value="${pad(i+1)}">${i+1}</option>`).join("")}</select><select id="lY" aria-label="سنة الانتهاء"><option value="">السنة</option>${years()}</select></div></div>
+    <label><span id="batchLabel">رقم التشغيلة (اختياري)</span><input id="lBatch" maxlength="40"></label>`:""}</div>
+    <p class="hint" id="avail"></p>
+    <div class="actions"><button class="btn sec" id="addLine">أضف إلى الإذن</button>${isIn?'<button class="btn sec" id="newMed">صنف جديد</button>':""}</div>
+    <p class="msg" id="lineMsg" role="alert"></p></div>
+  <div id="lines"></div>
+  <div class="actions"><button class="btn ${TYPES[type].cls}" id="saveV">${isIn?"حفظ إذن الإضافة":"حفظ إذن الصرف"}</button></div><p class="msg" id="vMsg" role="alert"></p>`,
+  bind(){
+    const pickEl=$("#medPick"),qEl=$("#lQty"),msg=$("#lineMsg");
+    const c=combo(pickEl,id=>{
+      const m=S.meds.get(id);
+      if(isIn){const q=isEquip(m);$("#expLabel").textContent=q?"تاريخ انتهاء الصلاحية (إن وجد)":"تاريخ انتهاء الصلاحية";$("#batchLabel").textContent=q?"الحالة أو الرقم المسلسل (اختياري)":"رقم التشغيلة (اختياري)"}
+      if(!m){$("#avail").textContent="";return}
+      const s=medStock(id),used=S.draft.out.filter(l=>l.m===id).reduce((a,l)=>a+l.q,0);
+      $("#avail").textContent=isIn?`الرصيد الصالح الحالي: ${s.usable} ${m.unit}`:
+        `المتاح للصرف: ${s.usable-used} ${m.unit}`+(s.lots.some(([e,n])=>e&&n>0&&daysLeft(e)>=0)?`، ويُصرف أولاً ما ينتهي في ${expText(s.lots.find(([e,n])=>e&&n>0&&daysLeft(e)>=0)[0])}`:"");
+    });
+    if(isIn)$("#newMed").addEventListener("click",()=>medForm(null,id=>c.pick(id)));
+    else{
+      for(const el of [$("#vParty"),$("#vPid")])el.addEventListener("input",()=>this.history());
+      for(const el of document.querySelectorAll(".rxFile"))el.addEventListener("change",()=>rxPick(el));
+    }
+    const add=()=>{
+      const id=pickEl.dataset.id,n=qty(qEl.value);
+      if(!id||!S.meds.has(id))return say(msg,"اختر الصنف من القائمة.");
+      if(!n)return say(msg,"اكتب كمية صحيحة أكبر من صفر.");
+      const line={m:id,q:n};
+      if(isIn){
+        const mm=$("#lM").value,y=$("#lY").value;
+        const optional=isEquip(S.meds.get(id))&&!mm&&!y;
+        if(!optional&&(!mm||!y))return say(msg,"حدد شهر وسنة انتهاء الصلاحية المكتوبين على العبوة.");
+        line.exp=optional?"":`${y}-${mm}`;line.batch=$("#lBatch").value.trim();
+        if(daysLeft(line.exp)<0)return say(msg,"هذا الصنف منتهي الصلاحية ولا يدخل المخزن.");
+      }else{
+        const used=S.draft.out.filter(l=>l.m===id).reduce((a,l)=>a+l.q,0),have=medStock(id).usable;
+        if(used+n>have)return say(msg,`الكمية أكبر من المتاح للصرف (${have-used}).`);
+      }
+      S.draft[type].push(line);
+      pickEl.value="";delete pickEl.dataset.id;qEl.value="";$("#avail").textContent="";
+      if(isIn){$("#lM").value="";$("#lY").value="";$("#lBatch").value=""}
+      say(msg,isIn&&bucket(line.exp)==="soon"?"تمت الإضافة. تنبيه: صلاحيته أقل من 3 أشهر.":"",false);
+      say($("#vMsg"),"");this.update();
+    };
+    $("#addLine").addEventListener("click",add);
+    qEl.addEventListener("keydown",e=>{if(e.key==="Enter"&&!isIn){e.preventDefault();add()}});
+    $("#lines").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b){S.draft[type].splice(+b.dataset.rm,1);this.update()}});
+    $("#saveV").addEventListener("click",()=>this.save());
+  },
+  history(){
+    const box=$("#history");if(isIn||!box)return;
+    const name=norm($("#vParty").value),pid=norm($("#vPid").value);
+    const found=moves().filter(v=>v.type==="out"&&!v.void&&((pid&&norm(v.pid)===pid)||(name.length>2&&norm(v.party)===name)));
+    box.innerHTML=found.length?`<p class="banner" style="margin:12px 0 0">صُرف لهذا المستفيد ${found.length} مرة من قبل.<br>${found.slice(0,3).map(v=>`${esc(v.date)} (${esc(v.party)}): ${v.lines.map(l=>`${esc(medTitle(S.meds.get(l.m)))} × ${l.q}`).join("، ")}${v.hasRx?` <button class="btn sec sm" type="button" data-rxview="${esc(v.id)}">الروشتة</button>`:""}`).join("<br>")}</p>`:"";
+  },
+  update(){
+    const d=S.draft[type];
+    $("#lines").innerHTML=table(["الصنف","الكمية",...(isIn?["الصلاحية","التشغيلة"]:[]),""],d.map((l,i)=>{const m=S.meds.get(l.m);
+      return `<tr><td>${esc(medTitle(m))}</td><td class="num">${l.q} ${esc(m?.unit)}</td>${isIn?`<td>${expTag(l.exp)}</td><td>${esc(l.batch||"—")}</td>`:""}<td><button class="btn bad sm" data-rm="${i}">حذف</button></td></tr>`}),"لم تتم إضافة أصناف إلى الإذن بعد.");
+    $("#saveV").disabled=!d.length||!S.canWrite;
+    this.history();
+  },
+  async save(){
+    const msg=$("#vMsg"),btn=$("#saveV"),party=$("#vParty").value.trim(),date=$("#vDate").value;
+    if(!date||date>today())return say(msg,"اختر تاريخاً صحيحاً.");
+    if(!isIn&&!party)return say(msg,"اكتب اسم المستفيد.");
+    if(!isIn&&S.rxBusy)return say(msg,"انتظر حتى يكتمل تجهيز صورة الروشتة.");
+    const rx=isIn?null:S.rx;
+    let lines=S.draft[type].map(l=>({...l}));
+    if(!isIn){
+      const st=stock(),need=new Map();
+      for(const l of lines)need.set(l.m,(need.get(l.m)||0)+l.q);
+      lines=[];
+      for(const [m,n] of need){const a=allocate(m,n,st);
+        if(!a)return say(msg,`الرصيد لم يعد يكفي من ${medTitle(S.meds.get(m))}. احذف السطر وأضفه بالكمية المتاحة.`);
+        lines.push(...a)}
+    }
+    const no=1+Math.max(0,...[...S.moves.values()].filter(v=>v.type===type).map(v=>v.no));
+    const body={type,no,date,ts:Date.now(),party:party||(isIn?"فاعل خير":""),pid:$("#vPid").value.trim(),
+      rx:isIn?"":$("#vRx").value.trim(),by:$("#vBy").value.trim(),note:$("#vNote").value.trim(),lines,hasRx:!!rx,void:false};
+    btn.disabled=true;
+    try{
+      const id=uid();if(rx)await store.putImg(id,rx);await store.put("moves",id,body);S.draft[type]=[];render();
+      say($("#vMsg"),`تم حفظ ${isIn?"إذن الإضافة":"إذن الصرف"} رقم ${no}.`,true);
+      voucherCard(id);
+    }catch(err){btn.disabled=false;say(msg,errText(err))}
+  }};
+}
+VIEWS.in=voucherView("in");
+VIEWS.out=voucherView("out");
+
+VIEWS.meds={label:"الأصناف",
+  shell:()=>`<div class="head"><h2>دليل الأصناف</h2><button class="btn" id="addMed">إضافة صنف جديد</button></div><div class="filters"><label>بحث<input id="medQ" type="search"></label></div><div id="medT"></div>`,
+  bind(){$("#addMed").addEventListener("click",()=>medForm(null));$("#medQ").addEventListener("input",()=>this.update())},
+  update(){
+    const q=norm($("#medQ").value),used=new Set([...S.moves.values()].flatMap(v=>v.lines.map(l=>l.m)));
+    const rows=[...S.meds].filter(([,m])=>norm([m.name,m.generic,m.code,m.strength].join(" ")).includes(q)).sort((a,b)=>a[1].name.localeCompare(b[1].name,"ar"))
+    .map(([id,m])=>`<tr><td><b>${esc(medTitle(m))}</b><small>${esc(m.generic)}</small></td><td>${esc(m.form)}</td><td>${esc(m.unit)}</td><td class="num">${esc(m.min||0)}</td><td>${esc(m.shelf||"—")}</td><td>${esc(m.code||"—")}</td>
+    <td style="white-space:nowrap"><button class="btn sec sm" data-edit="${esc(id)}">تعديل</button> ${used.has(id)?"":`<button class="btn bad sm" data-del="${esc(id)}">حذف</button>`}</td></tr>`);
+    $("#medT").innerHTML=table(["الصنف","الشكل أو الفئة","الوحدة","الحد الأدنى","الرف","الكود",""],rows,S.meds.size?"لا توجد نتائج.":"لا توجد أصناف بعد. أضف أول صنف.");
+  }
+};
+
+function filteredMoves(){
+  const q=norm(S.logQ);
+  return moves().filter(v=>(S.logT==="all"||v.type===S.logT)&&(!S.logFrom||v.date>=S.logFrom)&&(!S.logTo||v.date<=S.logTo)&&
+    (!q||norm([v.party,v.pid,v.by,v.note,v.rx,v.no,...v.lines.map(l=>medTitle(S.meds.get(l.m)))].join(" ")).includes(q)));
+}
+VIEWS.log={label:"سجل الحركة",
+  shell:()=>`<div class="head"><h2>سجل الوارد والمنصرف</h2></div><div class="panel"><div class="grid">
+    <label>بحث<input id="logQ" type="search" placeholder="اسم، هاتف، صنف، رقم الإذن" value="${esc(S.logQ)}"></label>
+    <label>نوع الحركة<select id="logT"><option value="all">الكل</option><option value="in">وارد</option><option value="out">منصرف</option><option value="waste">إتلاف</option></select></label>
+    <label>من تاريخ<input id="logFrom" type="date" value="${S.logFrom}"></label><label>إلى تاريخ<input id="logTo" type="date" value="${S.logTo}"></label></div></div><div id="logT2"></div>`,
+  bind(){$("#logT").value=S.logT;for(const k of ["logQ","logT","logFrom","logTo"])$("#"+k).addEventListener("input",e=>{S[k]=e.target.value;this.update()})},
+  update(){
+    const all=filteredMoves();
+    const rows=all.slice(0,300).map(v=>`<tr class="${v.void?"void":""}"><td style="white-space:nowrap">${esc(v.date)}</td><td><span class="tag ${TYPES[v.type].cls}">${TYPES[v.type].short} ${esc(v.no)}</span></td><td>${esc(v.party||"—")}${v.hasRx?'<br><span class="tag">بها روشتة</span>':""}</td>
+      <td>${v.lines.map(l=>`${esc(medTitle(S.meds.get(l.m)))} <b>× ${esc(l.q)}</b>`).join("<br>")}</td><td><button class="btn sec sm" data-voucher="${esc(v.id||"")}">${v.void?"ملغى، عرض":"عرض"}</button></td></tr>`);
+    $("#logT2").innerHTML=table(["التاريخ","الإذن","المتبرع / المستفيد","الأصناف",""],rows,"لا توجد حركات في هذا النطاق.")+(all.length>300?`<p class="hint">يظهر أحدث 300 إذن من ${all.length}. حدد تاريخاً لعرض الأقدم.</p>`:"");
+  }
+};
+
+VIEWS.reports={label:"التقارير والنسخ",
+  shell:()=>`<div class="head"><h2>التقارير والنسخ الاحتياطي</h2></div>
+  <div class="panel"><h3>ملخص فترة</h3><div class="grid"><label>من تاريخ<input id="rFrom" type="date" value="${today().slice(0,8)}01"></label><label>إلى تاريخ<input id="rTo" type="date" value="${today()}"></label></div><div id="rOut" style="margin-top:14px"></div></div>
+  <div class="panel"><h3>ملفات Excel</h3><p class="hint" style="margin:0">تُنزَّل بصيغة CSV وتفتح في Excel مباشرة.</p><div class="actions"><button class="btn sec" id="xStock">تنزيل رصيد المخزن</button><button class="btn sec" id="xMoves">تنزيل حركة الوارد والمنصرف للفترة</button></div></div>
+  <div class="panel"><h3>النسخة الاحتياطية</h3><p class="hint" style="margin:0">ملف يحتوي كل الأصناف والأذون، ومنها بيانات المستفيدين. احفظه في مكان آمن.</p><div class="actions"><button class="btn" id="bSave">تنزيل نسخة احتياطية</button></div>
+  <label style="margin-top:14px">استرجاع من ملف نسخة احتياطية<input id="bLoad" type="file" accept=".json,application/json"></label></div><p class="msg" id="rMsg" role="alert"></p>`,
+  bind(){
+    $("#rFrom").addEventListener("input",()=>this.update());$("#rTo").addEventListener("input",()=>this.update());
+    $("#xStock").addEventListener("click",()=>{
+      const st=stock(),rows=[["الصنف","المادة الفعالة أو الماركة","الشكل أو الفئة","الوحدة","تاريخ الانتهاء","الكمية","الحالة","الرف"]];
+      for(const [id,m] of S.meds){const s=medStock(id,st);
+        if(!s.lots.length)rows.push([medTitle(m),m.generic,m.form,m.unit,"",0,"لا يوجد رصيد",m.shelf]);
+        for(const [e,n] of s.lots)rows.push([medTitle(m),m.generic,m.form,m.unit,expText(e),n,daysLeft(e)<0?"منتهي":bucket(e)==="soon"?"قريب الانتهاء":"صالح",m.shelf])}
+      save(`stock-${today()}.csv`,csv(rows));
+    });
+    $("#xMoves").addEventListener("click",()=>{
+      const rows=[["التاريخ","نوع الحركة","رقم الإذن","المتبرع / المستفيد","الرقم القومي أو الهاتف","الصنف","الكمية","الوحدة","تاريخ الانتهاء","التشغيلة","القائم بالحركة","الروشتة","ملاحظات","ملغى","صورة روشتة"]];
+      for(const v of period().reverse())for(const l of v.lines){const m=S.meds.get(l.m);rows.push([v.date,TYPES[v.type].short,v.no,v.party,v.pid,medTitle(m),l.q,m?.unit,expText(l.exp),l.batch,v.by,v.rx,v.note,v.void?"نعم":"",v.hasRx?"نعم":""])}
+      save(`movements-${today()}.csv`,csv(rows));
+    });
+    $("#bSave").addEventListener("click",async e=>{
+      const btn=e.target,msg=$("#rMsg"),rx={};btn.disabled=true;say(msg,"جارٍ تجهيز النسخة…",true);
+      try{
+        for(const [k,v] of S.moves)if(v.hasRx){const img=await store.getImg(k);if(isImg(img))rx[k]=img}
+        await save(`pharmacy-backup-${today()}.json`,JSON.stringify({app:"donation-pharmacy",version:2,meds:Object.fromEntries(S.meds),moves:Object.fromEntries([...S.moves].map(([k,v])=>{const {id,...r}=v;return [k,r]})),rx}));
+      }catch(err){say(msg,"تعذّر قراءة صور الروشتات، لم تُنشأ النسخة. حاول مرة أخرى.")}
+      btn.disabled=false;
+    });
+    $("#bLoad").addEventListener("change",e=>restore(e.target));
+  },
+  update(){
+    const list=period().filter(v=>!v.void),sum=t=>list.filter(v=>v.type===t);
+    const units=t=>sum(t).reduce((a,v)=>a+v.lines.reduce((x,l)=>x+l.q,0),0);
+    const people=new Set(sum("out").map(v=>norm(v.pid)||norm(v.party))).size;
+    const top=new Map();for(const v of sum("out"))for(const l of v.lines)top.set(l.m,(top.get(l.m)||0)+l.q);
+    $("#rOut").innerHTML=table(["البيان","عدد الأذون","عدد الوحدات"],["in","out","waste"].map(t=>`<tr><td>${TYPES[t].name}</td><td class="num">${sum(t).length}</td><td class="num">${units(t)}</td></tr>`),"")+
+    `<p><b>عدد المستفيدين في الفترة: ${people}</b></p>`+(top.size?`<h3 style="margin:8px 0">الأكثر صرفاً</h3>`+table(["الصنف","الكمية"],[...top].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([m,n])=>`<tr><td>${esc(medTitle(S.meds.get(m)))}</td><td class="num">${n} ${esc(S.meds.get(m)?.unit)}</td></tr>`),""):"");
+  }
+};
+const period=()=>{const a=$("#rFrom").value,b=$("#rTo").value;return moves().filter(v=>(!a||v.date>=a)&&(!b||v.date<=b))};
+/* منع تنفيذ المعادلات عند فتح الملف في Excel */
+const cell=v=>{let s=String(v??"");if(typeof v!=="number"&&/^[=+\-@\t\r]/.test(s))s="'"+s;return `"${s.replace(/"/g,'""')}"`};
+const csv=rows=>"﻿"+rows.map(r=>r.map(cell).join(",")).join("\r\n");
+async function save(filename,data){
+  const msg=$("#rMsg");
+  try{
+    if(window.claude){const d=await window.claude.use("downloads");if(!d)return say(msg,"التنزيل غير متاح في طريقة العرض هذه.");await d.save({filename,data})}
+    else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+    say(msg,"تم تجهيز الملف: "+filename,true);
+  }catch(e){say(msg,"لم يتم تنزيل الملف.")}
+}
+const isId=k=>/^[A-Za-z0-9_-]{1,60}$/.test(k);
+const validMed=m=>m&&typeof m.name==="string"&&m.name&&typeof m.unit==="string";
+const validMove=v=>v&&Object.hasOwn(TYPES,v.type)&&/^\d{4}-\d{2}-\d{2}$/.test(v.date)&&Number.isInteger(v.no)&&typeof v.ts==="number"&&Array.isArray(v.lines)&&v.lines.every(l=>l&&isId(l.m)&&Number.isInteger(l.q)&&l.q>0&&(l.exp===""||/^\d{4}-(0[1-9]|1[0-2])$/.test(l.exp)));
+async function restore(input){
+  const msg=$("#rMsg"),file=input.files[0];if(!file)return;
+  let data;
+  try{data=JSON.parse(await file.text());
+    if(data.app!=="donation-pharmacy"||!Object.entries(data.meds).every(([k,m])=>isId(k)&&validMed(m))||!Object.entries(data.moves).every(([k,v])=>isId(k)&&validMove(v)))throw 0;
+  }catch(e){input.value="";return say(msg,"هذا الملف ليس نسخة احتياطية صالحة من البرنامج.")}
+  /* تُضاف السجلات الناقصة فقط ولا يُستبدل الموجود */
+  const todo=[...Object.entries(data.meds).map(x=>["meds",...x]),...Object.entries(data.moves).map(x=>["moves",...x])].filter(([c,k])=>!S[c].has(k));
+  openDlg(`<h3>استرجاع النسخة</h3><p>سيُضاف ${todo.length} سجل غير موجود حالياً. السجلات الموجودة تبقى كما هي.</p><p class="msg" role="alert"></p><div class="actions"><button class="btn" id="doRestore">استرجاع</button><button class="btn sec" data-close>إلغاء</button></div>`);
+  input.value="";
+  $("#doRestore").addEventListener("click",async e=>{
+    if(!S.canWrite)return say($("#dlgBody .msg"),"لا يمكن الحفظ الآن.");
+    e.target.disabled=true;let done=0;
+    try{for(const [c,k,b] of todo){if(c==="moves"&&isImg(data.rx?.[k]))await store.putImg(k,data.rx[k]);await store.put(c,k,b);say($("#dlgBody .msg"),`${++done} من ${todo.length}`,true)}closeDlg();say($("#rMsg"),`تم استرجاع ${done} سجل.`,true)}
+    catch(err){e.target.disabled=false;say($("#dlgBody .msg"),errText(err))}
+  });
+}
+
+/* ---------- cards ---------- */
+function medCard(id){
+  const m=S.meds.get(id);if(!m)return;
+  const s=medStock(id);
+  const hist=moves().filter(v=>!v.void&&v.lines.some(l=>l.m===id)).slice(0,15);
+  openDlg(`<h3>${esc(medTitle(m))}</h3><p class="hint" style="margin:0 0 12px">${esc(medSub(m))}، الرصيد الصالح ${s.usable} ${esc(m.unit)}</p>
+  ${table(["الصلاحية","الكمية",""],s.lots.map(([e,n])=>`<tr><td>${expTag(e)}</td><td class="num">${n}</td><td>${n>0&&S.canWrite?`<button class="btn bad sm" data-waste="${esc(id)}" data-exp="${e}">إتلاف</button>`:""}</td></tr>`),"لا يوجد رصيد.")}
+  <h3 style="margin-top:14px">آخر الحركات</h3>${table(["التاريخ","الحركة","الجهة","الكمية"],hist.map(v=>`<tr><td>${esc(v.date)}</td><td>${TYPES[v.type].short}</td><td>${esc(v.party||"—")}</td><td class="num">${v.lines.filter(l=>l.m===id).reduce((a,l)=>a+l.q,0)}</td></tr>`),"لا توجد حركات.")}
+  <div class="actions"><button class="btn sec" data-edit="${esc(id)}">تعديل الصنف</button><button class="btn sec" data-close>إغلاق</button></div>`);
+}
+function wasteForm(id,exp){
+  const m=S.meds.get(id),have=(medStock(id).lots.find(l=>l[0]===exp)||[0,0])[1];
+  openDlg(`<h3>إتلاف أو استبعاد من ${esc(medTitle(m))}</h3><p>${exp?"صلاحية "+expText(exp):"بدون تاريخ صلاحية"}، الموجود ${have} ${esc(m.unit)}</p><form id="wF" novalidate><div class="grid">
+  <label>الكمية<input name="q" inputmode="numeric" value="${have}"></label><label>السبب<select name="why"><option ${daysLeft(exp)<0?"selected":""}>انتهاء الصلاحية</option><option ${daysLeft(exp)<0?"":"selected"}>تلف العبوة</option><option>سوء تخزين</option><option>عجز جرد</option></select></label><label>القائم بالإتلاف<input name="by" maxlength="60"></label></div>
+  <p class="msg" role="alert"></p><div class="actions"><button class="btn bad" type="submit">تسجيل الإتلاف</button><button class="btn sec" type="button" data-close>إلغاء</button></div></form>`);
+  $("#wF").addEventListener("submit",async e=>{
+    e.preventDefault();const f=e.target,msg=$(".msg",f),n=qty(f.elements.q.value);
+    const now=(medStock(id).lots.find(l=>l[0]===exp)||[0,0])[1];
+    if(!n||n>now)return say(msg,`اكتب كمية من 1 إلى ${now}.`);
+    const no=1+Math.max(0,...[...S.moves.values()].filter(v=>v.type==="waste").map(v=>v.no));
+    const btn=$("[type=submit]",f);btn.disabled=true;
+    try{await store.put("moves",uid(),{type:"waste",no,date:today(),ts:Date.now(),party:f.elements.why.value,pid:"",rx:"",by:f.elements.by.value.trim(),note:"",lines:[{m:id,q:n,exp}],void:false});medCard(id)}
+    catch(err){btn.disabled=false;say(msg,errText(err))}
+  });
+}
+function voucherCard(id){
+  const v=S.moves.get(id);if(!v)return;
+  const row=(k,x)=>x?`<div><small class="hint">${k}</small><div>${esc(x)}</div></div>`:"";
+  openDlg(`<h3>إذن ${TYPES[v.type].name} رقم ${esc(v.no)} ${v.void?'<span class="tag bad">ملغى</span>':""}</h3>
+  <div class="grid" style="margin-bottom:12px">${row("التاريخ",v.date)}${row(v.type==="in"?"المتبرع":v.type==="out"?"المستفيد":"السبب",v.party)}${row("الرقم القومي أو الهاتف",v.pid)}${row("الروشتة",v.rx)}${row("القائم بالحركة",v.by)}${row("ملاحظات",v.note)}${row("سبب الإلغاء",v.voidWhy)}</div>
+  ${table(["الصنف","الكمية","الصلاحية"],v.lines.map(l=>`<tr><td>${esc(medTitle(S.meds.get(l.m)))}</td><td class="num">${esc(l.q)} ${esc(S.meds.get(l.m)?.unit)}</td><td>${expText(l.exp)}</td></tr>`),"")}
+  <div class="actions"><button class="btn" data-close>إغلاق</button>${v.hasRx?`<button class="btn sec" data-rxview="${esc(id)}">عرض صورة الروشتة</button>`:""}${v.type==="in"&&!v.void?`<button class="btn in" data-thanks="${esc(id)}">رسالة شكر للمتبرع</button>`:""}${window.claude?"":'<button class="btn sec" onclick="window.print()">طباعة</button>'}${!v.void&&S.canWrite?`<button class="btn bad" data-void="${esc(id)}">إلغاء الإذن</button>`:""}</div>`);
+}
+function voidForm(id){
+  const v=S.moves.get(id);
+  openDlg(`<h3>إلغاء الإذن رقم ${esc(v.no)}</h3><p>يبقى الإذن في السجل بعلامة «ملغى» ويُعاد حساب الرصيد.</p><label>سبب الإلغاء<input id="why" maxlength="200"></label><p class="msg" role="alert"></p>
+  <div class="actions"><button class="btn bad" id="doVoid">تأكيد الإلغاء</button><button class="btn sec" data-close>رجوع</button></div>`);
+  $("#doVoid").addEventListener("click",async e=>{
+    const msg=$("#dlgBody .msg"),why=$("#why").value.trim(),cur=S.moves.get(id);
+    if(!why)return say(msg,"اكتب سبب الإلغاء.");
+    if(cur.type==="in"){
+      const st=stock(),need=new Map();
+      for(const l of cur.lines){const k=l.m+"|"+l.exp;need.set(k,(need.get(k)||0)+l.q)}
+      for(const [k,n] of need){const [m,x]=k.split("|");if((st.get(m)?.get(x)||0)<n)return say(msg,"لا يمكن الإلغاء لأن جزءاً من هذه الكمية صُرف أو أُتلف. ألغِ أذون الصرف المرتبطة أولاً.")}
+    }
+    e.target.disabled=true;const {id:_,...body}=cur;
+    try{await store.put("moves",id,{...body,void:true,voidWhy:why});voucherCard(id)}catch(err){e.target.disabled=false;say(msg,errText(err))}
+  });
+}
+function delMed(id){
+  openDlg(`<h3>حذف ${esc(medTitle(S.meds.get(id)))}</h3><p>سيُحذف الصنف من الدليل.</p><p class="msg" role="alert"></p><div class="actions"><button class="btn bad" id="doDel">حذف الصنف</button><button class="btn sec" data-close>إلغاء</button></div>`);
+  $("#doDel").addEventListener("click",async()=>{try{await store.del("meds",id);closeDlg()}catch(e){say($("#dlgBody .msg"),errText(e))}});
+}
+
+/* ---------- shell ---------- */
+function render(){
+  $("#nav").innerHTML=Object.entries(VIEWS).map(([k,v])=>`<button data-go="${k}" ${k===S.view?'aria-current="page"':""}>${v.label}</button>`).join("");
+  S.rx=null;
+  const v=VIEWS[S.view];$("#view").innerHTML=v.shell();v.bind&&v.bind();refresh();
+}
+function refresh(){
+  /* كل سجل يحمل معرّفه لاستخدامه في أزرار العرض */
+  for(const [k,v] of S.moves)if(v.id!==k)S.moves.set(k,{...v,id:k});
+  if($("#view").firstChild)VIEWS[S.view].update?.();
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-go],[data-card],[data-edit],[data-del],[data-voucher],[data-void],[data-waste],[data-thanks],[data-rxview]");if(!t)return;
+  const d=t.dataset;
+  if(d.go){S.view=d.go;render();scrollTo(0,0)}
+  else if(d.card)medCard(d.card);
+  else if(d.edit)medForm(d.edit);
+  else if(d.del)delMed(d.del);
+  else if(d.voucher)voucherCard(d.voucher);
+  else if(d.void)voidForm(d.void);
+  else if(d.waste)wasteForm(d.waste,d.exp);
+  else if(d.thanks)thanks(d.thanks);
+  else if(d.rxview)rxView(d.rxview);
+});
+start();
+</script>
+</body>
+</html>
