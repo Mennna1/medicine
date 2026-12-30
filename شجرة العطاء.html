@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شجرة العطاء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky top bar with role tabs, one working column, cards by role task */
+:root{--bg:#f2f6f5;--surface:#fff;--ink:#12302d;--muted:#58706c;--line:#d6e2df;--brand:#0b6b5f;--brand-soft:#dcf1ed;--accent:#e0a526;--good:#1b7f4b;--good-soft:#dcf3e5;--warn:#9a6700;--warn-soft:#fff1cf;--bad:#b3342c;--bad-soft:#fde4e1;--f:'IBM Plex Sans Arabic',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a19;--surface:#162624;--ink:#e3efec;--muted:#93aaa6;--line:#2a3f3c;--brand:#3fbfae;--brand-soft:#173a36;--accent:#e8b94a;--good:#58cf8c;--good-soft:#163627;--warn:#e8b94a;--warn-soft:#3a2f12;--bad:#f07a70;--bad-soft:#3d1c19;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a19;--surface:#162624;--ink:#e3efec;--muted:#93aaa6;--line:#2a3f3c;--brand:#3fbfae;--brand-soft:#173a36;--accent:#e8b94a;--good:#58cf8c;--good-soft:#163627;--warn:#e8b94a;--warn-soft:#3a2f12;--bad:#f07a70;--bad-soft:#3d1c19;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);position:relative;color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 0,var(--bg) 85%),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22 viewBox=%220 0 240 240%22 fill=%22none%22 stroke=%22%230b9a88%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%220.5%22%3E%3Cg transform=%22rotate%28-35 50 50%29%22%3E%3Crect x=%2225%22 y=%2238%22 width=%2250%22 height=%2224%22 rx=%2212%22/%3E%3Cpath d=%22M50 38v24%22/%3E%3C/g%3E%3Cpath d=%22M170 30v34M153 47h34%22 stroke-width=%225%22/%3E%3Cpath d=%22M175 150c-14-9-25-18-25-30a14 14 0 0 1 25-8 14 14 0 0 1 25 8c0 12-11 21-25 30z%22/%3E%3Ccircle cx=%2260%22 cy=%22170%22 r=%2216%22/%3E%3Cpath d=%22M49 181l22-22%22/%3E%3Cg transform=%22rotate%2830 120 205%29%22%3E%3Crect x=%2295%22 y=%22193%22 width=%2250%22 height=%2224%22 rx=%2212%22/%3E%3Cpath d=%22M120 193v24%22/%3E%3C/g%3E%3Ccircle cx=%22205%22 cy=%22205%22 r=%224%22/%3E%3Ccircle cx=%2220%22 cy=%22110%22 r=%224%22/%3E%3Ccircle cx=%22120%22 cy=%22100%22 r=%224%22/%3E%3C/svg%3E");background-size:auto,240px;opacity:.22;pointer-events:none}
+header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{max-width:1040px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;font-size:20px;color:var(--brand);letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+.brand svg{width:26px;height:26px}
+.hadith{flex:1 1 100%;order:3;text-align:center;font-size:14px;font-weight:500;color:var(--brand);background:var(--brand-soft);border-radius:8px;padding:4px 12px}.hadith span{color:var(--muted);font-size:12px;font-weight:400;margin-inline-start:6px}
+.roles{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;padding:2px}
+.roles button{white-space:nowrap;border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 14px;cursor:pointer}
+.roles button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.who{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.hero{width:min(1008px,calc(100% - 32px));margin:16px auto 0;height:170px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,var(--brand-soft),var(--bg));border:1px solid var(--line)}.hero svg{width:100%;height:100%;display:block}
+main{max-width:1040px;margin:auto;padding:16px;display:grid;gap:16px}
+h2{font-size:18px;margin:0 0 4px}h3{font-size:15px;margin:0 0 6px}
+.muted{color:var(--muted);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums;color:var(--brand)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;cursor:pointer;white-space:nowrap;color:var(--muted)}
+.tabs button[aria-selected=true]{border-color:var(--brand);color:var(--ink);font-weight:600}
+label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+input[type=checkbox]{width:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1;min-width:140px}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:600;width:auto}
+.btn.alt{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.btn.bad{background:var(--bad)}
+.btn.sm{padding:4px 10px;font-size:13px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600;background:var(--brand-soft);color:var(--brand)}
+.pill.good{background:var(--good-soft);color:var(--good)}.pill.warn{background:var(--warn-soft);color:var(--warn)}.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:6px;background:var(--surface)}
+.item .top{display:flex;justify-content:space-between;gap:8px;align-items:start;flex-wrap:wrap}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.notice{border-radius:8px;padding:10px 12px;font-size:13px}
+.notice.bad{background:var(--bad-soft);color:var(--bad)}.notice.warn{background:var(--warn-soft);color:var(--warn)}.notice.good{background:var(--good-soft);color:var(--good)}.notice.info{background:var(--brand-soft);color:var(--brand)}
+.code{font-family:ui-monospace,Consolas,monospace;direction:ltr;display:inline-block;background:var(--bg);border:1px dashed var(--brand);border-radius:6px;padding:2px 10px;letter-spacing:2px;font-weight:700}
+.chain{margin:0;padding:0 18px 0 0;font-size:12.5px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500;font-size:12.5px}
+.scroll{overflow-x:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 8px;cursor:pointer;direction:ltr;font-size:12px}
+.qr{width:96px;height:96px;display:grid;grid-template-columns:repeat(9,1fr);gap:1px;background:#fff;padding:4px;border:1px solid var(--line);border-radius:6px}
+.qr i{background:#fff}.qr i.on{background:#000}
+#toast{position:fixed;bottom:16px;inset-inline:16px;margin:auto;max-width:460px;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;z-index:9;display:none}
+footer{max-width:1040px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:12px}
+#who{display:flex;gap:8px;align-items:center}
+.treebox{background:linear-gradient(180deg,#fbf6e2 0,#d9efdc 45%,#bfe3cb 100%);border:1px solid var(--line);border-radius:12px;padding:8px}
+.tree{width:100%;max-width:440px;margin:auto;display:block}.tree .fr{cursor:pointer}.tree .fr:focus-visible{outline:3px solid var(--accent)}
+.tree .fr:hover circle.fb{stroke:#fff;stroke-width:3}
+.bar2{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar2 i{display:block;height:100%;background:var(--brand)}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:pls 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pls{50%{transform:scale(1.18)}}.item,.card{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="11" width="24" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="2.4" transform="rotate(-35 16 16)"/><path d="M12.2 9.6l7.6 12.8" stroke="currentColor" stroke-width="2.4"/></svg>شجرة العطاء</div>
+<div class="hadith">«والله في عون العبد ما كان العبد في عون أخيه» <span>رواه مسلم</span></div>
+<nav class="roles" id="roles" aria-label="الدور"></nav>
+<div class="who" id="who"></div>
+</div></header>
+<div class="hero"><svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 190h1200" stroke="var(--line)" stroke-width="2"/><g><rect x="230.0" y="120.0" width="40.0" height="70.0" rx="18.0" fill="var(--brand)"/><rect x="230.0" y="176" width="40.0" height="14" fill="var(--brand)"/><circle cx="250" cy="104.0" r="14.0" fill="#8d5a3b"/></g><line x1="262" y1="135" x2="312" y2="138" stroke="var(--brand)" stroke-width="9" stroke-linecap="round"/><rect x="306" y="124" width="26" height="18" rx="3" fill="#fff" stroke="var(--brand)" stroke-width="2"/><path d="M319 128v10M314 133h10" stroke="var(--bad)" stroke-width="2.5" stroke-linecap="round"/><g><rect x="360.0" y="120.0" width="40.0" height="70.0" rx="18.0" fill="var(--accent)"/><rect x="360.0" y="176" width="40.0" height="14" fill="var(--accent)"/><circle cx="380" cy="104.0" r="14.0" fill="#e0b48a"/></g><line x1="368" y1="135" x2="334" y2="138" stroke="var(--accent)" stroke-width="9" stroke-linecap="round"/><g><rect x="432.6" y="146.6" width="24.8" height="43.4" rx="11.16" fill="var(--good)"/><rect x="432.6" y="176" width="24.8" height="14" fill="var(--good)"/><circle cx="445" cy="135.92" r="8.68" fill="#c68a5e"/></g><g><rect x="539.0" y="116.5" width="42.0" height="73.5" rx="18.900000000000002" fill="#f3f7f6"/><rect x="539.0" y="176" width="42.0" height="14" fill="#f3f7f6"/><circle cx="560" cy="99.8" r="14.700000000000001" fill="#e0b48a"/></g><path d="M560 150v16M552 158h16" stroke="var(--bad)" stroke-width="4" stroke-linecap="round"/><rect x="520" y="168" width="80" height="22" rx="3" fill="var(--brand)" opacity=".85"/><g><rect x="681.0" y="123.5" width="38.0" height="66.5" rx="17.099999999999998" fill="var(--muted)"/><rect x="681.0" y="176" width="38.0" height="14" fill="var(--muted)"/><circle cx="700" cy="108.2" r="13.299999999999999" fill="#c68a5e"/></g><path d="M730 132v58" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M722 132h16" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><rect x="679" y="104" width="42" height="9" rx="4" fill="#e7ecea"/><circle cx="860" cy="164" r="26" fill="none" stroke="var(--ink)" stroke-width="5"/><circle cx="860" cy="164" r="3" fill="var(--ink)"/><path d="M835 164h-18v-48" stroke="var(--ink)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M845 148h40" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><rect x="826" y="106" width="36" height="52" rx="16" fill="var(--brand)"/><circle cx="844" cy="92" r="13" fill="#8d5a3b"/><g><rect x="970.0" y="120.0" width="40.0" height="70.0" rx="18.0" fill="var(--bad)"/><rect x="970.0" y="176" width="40.0" height="14" fill="var(--bad)"/><circle cx="990" cy="104.0" r="14.0" fill="#c68a5e"/></g><line x1="1002" y1="135" x2="1030" y2="150" stroke="var(--bad)" stroke-width="9" stroke-linecap="round"/><rect x="1018" y="146" width="36" height="32" rx="5" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M1026 146v-6h20v6" stroke="var(--ink)" stroke-width="2" fill="none"/><g><rect x="1092.0" y="127.0" width="36.0" height="63.0" rx="16.2" fill="var(--brand)"/><rect x="1092.0" y="176" width="36.0" height="14" fill="var(--brand)"/><circle cx="1110" cy="112.4" r="12.6" fill="#e0b48a"/></g><g><rect x="1146.0" y="141.0" width="28.0" height="49.0" rx="12.6" fill="var(--accent)"/><rect x="1146.0" y="176" width="28.0" height="14" fill="var(--accent)"/><circle cx="1160" cy="129.2" r="9.799999999999999" fill="#8d5a3b"/></g><circle cx="120" cy="60" r="5" fill="var(--brand)" opacity=".35"/><circle cx="900" cy="40" r="4" fill="var(--brand)" opacity=".35"/><circle cx="640" cy="50" r="4" fill="var(--brand)" opacity=".35"/><circle cx="1080" cy="70" r="5" fill="var(--brand)" opacity=".35"/><circle cx="40" cy="130" r="4" fill="var(--brand)" opacity=".35"/><path d="M430 50c-8-6-14-11-14-18a8 8 0 0 1 14-4 8 8 0 0 1 14 4c0 7-6 12-14 18z" fill="var(--bad)" opacity=".45"/><path d="M780 60c-8-6-14-11-14-18a8 8 0 0 1 14-4 8 8 0 0 1 14 4c0 7-6 12-14 18z" fill="var(--bad)" opacity=".45"/></svg></div>
+<main id="app"></main>
+<footer>نسخة موحدة تجمع القواعد القانونية وشجرة العطاء وسلسلة التسليم. تعمل داخل الصفحة بدون خادم. البيانات وهمية وتُمسح عند إعادة التحميل. المسح والصور والتحقق من الهوية والموقع مُحاكاة.</footer>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let uid=100;const nid=p=>p+(++uid);
+const DAY=864e5;
+const S={
+  offset:0, settings:{safety:365,maxReq:2},
+  govs:['العاصمة','حولي','الفروانية','الأحمدي','الجهراء','مبارك الكبير'],
+  pharmacies:[
+    {id:'p1',name:'صيدلية الجمعية - شرق',gov:'العاصمة'},{id:'p2',name:'صيدلية الجمعية - القبلة',gov:'العاصمة'},
+    {id:'p3',name:'صيدلية الجمعية - السالمية',gov:'حولي'},{id:'p4',name:'صيدلية الجمعية - خيطان',gov:'الفروانية'},
+    {id:'p5',name:'صيدلية الجمعية - الفحيحيل',gov:'الأحمدي'},{id:'p6',name:'صيدلية الجمعية - الجهراء',gov:'الجهراء'},
+    {id:'p7',name:'صيدلية الجمعية - صباح السالم',gov:'مبارك الكبير'}],
+  catalog:[
+    {gtin:'6281001000011',trade:'بنادول',generic:'باراسيتامول',strength:'500 مجم',form:'أقراص'},
+    {gtin:'6281001000028',trade:'جلوكوفاج',generic:'ميتفورمين',strength:'500 مجم',form:'أقراص'},
+    {gtin:'6281001000035',trade:'أموكسيل',generic:'أموكسيسيلين',strength:'500 مجم',form:'كبسولات'},
+    {gtin:'6281001000042',trade:'كونكور',generic:'بيسوبرولول',strength:'5 مجم',form:'أقراص'},
+    {gtin:'6281001000059',trade:'نوفورابيد',generic:'أنسولين أسبارت',strength:'100 وحدة/مل',form:'حقن',cold:true},
+    {gtin:'6281001000066',trade:'ترامال',generic:'ترامادول',strength:'50 مجم',form:'كبسولات',schedule:true},
+    {gtin:'6281001000073',trade:'كالسيوم د3',generic:'فيتامين د3',strength:'1000 وحدة',form:'أقراص'}],
+  users:[
+    {id:'u1',name:'المستخدم 1',role:'user',verified:true,gov:'العاصمة',age:68},
+    {id:'u2',name:'المستخدم 2',role:'user',verified:false,gov:'حولي',age:34},
+    {id:'g0',name:'زائر',role:'guest'},
+    {id:'u4',name:'بدر السالم',role:'courier',rating:4.8,trips:12,licensed:true},
+    {id:'u5',name:'د. هديل الكندري',role:'pharmacist',pharmacy:'p1'},
+    {id:'u6',name:'جمعية الخير الكويتية',role:'charity'},
+    {id:'u7',name:'فريق الإدارة',role:'admin'}],
+  meds:[],devices:[],rx:[],reqs:[],tasks:[],wait:[],flags:[],blacklist:[],audit:[],reports:[],needs:[],urgent:[],buys:[],plog:{},funds:{total:0,spent:0},gifted:124
+};
+const U=id=>S.users.find(u=>u.id===id);
+const P=id=>S.pharmacies.find(p=>p.id===id);
+const now=()=>Date.now()+S.offset*DAY;
+const fmt=t=>new Date(t).toISOString().slice(0,10);
+const daysLeft=m=>Math.floor((new Date(m.expiry).getTime()-now())/DAY);
+const log=(who,txt)=>S.audit.unshift({t:new Date(now()).toLocaleTimeString('ar-KW'),who,txt});
+const gps=()=>(29.30+Math.random()*.15).toFixed(4)+', '+(47.85+Math.random()*.2).toFixed(4);
+const stamp=(by,what)=>({t:new Date(now()).toLocaleString('ar-KW'),by,what,gps:gps()});
+const otp=()=>String(Math.floor(100000+Math.random()*900000));
+function seed(){
+  const add=(c,qty,days,ph,st,donor='u2')=>{const k=S.catalog[c];S.meds.push({id:nid('m'),trade:k.trade,generic:k.generic,strength:k.strength,form:k.form,qty,expiry:fmt(Date.now()+days*DAY),batch:'B'+(2300+c*7),serial:'SN'+(88000+uid),donor,pharmacy:ph,status:st,chain:[stamp('المانح','تسجيل التبرع'),stamp('الصيدلي','استلام وفحص واعتماد')]})};
+  add(0,40,520,'p1','approved');add(1,60,430,'p1','approved');add(2,21,400,'p3','approved');
+  add(3,28,200,'p2','approved');add(6,30,700,'p4','approved');add(0,24,460,'p6','approved');
+  S.meds.push({id:nid('m'),trade:'جلوكوفاج',generic:'ميتفورمين',strength:'500 مجم',form:'أقراص',qty:30,expiry:fmt(Date.now()+600*DAY),batch:'B2999',serial:'SN90001',donor:'u2',pharmacy:'p2',status:'registered',mode:'self',chain:[stamp('المانح','تسجيل التبرع')]});
+  S.devices.push({id:nid('d'),name:'كرسي متحرك',cond:'جيدة',gov:'العاصمة',mode:'loan',donor:'u2',status:'available',pings:0,chain:[]},
+    {id:nid('d'),name:'عكازات طبية',cond:'ممتازة',gov:'حولي',mode:'donate',donor:'u2',status:'available',pings:0,chain:[]},
+    {id:nid('d'),name:'جهاز قياس ضغط',cond:'جيدة',gov:'الفروانية',mode:'donate',donor:'u2',status:'available',pings:0,chain:[]});
+  S.rx.push({id:nid('x'),no:'RX-1001',user:'u2',generic:'ميتفورمين',perDay:2,days:30,status:'consumed'});
+  S.needs.push({id:'n1',name:'باراسيتامول 500 مجم',area:'حولي',price:1.5,qty:20,ph:'p3',status:'open'},{id:'n2',name:'فيتامين د3 1000 وحدة',area:'الفروانية',price:2,qty:30,ph:'p4',status:'open'},{id:'n3',name:'أموكسيسيلين 500 مجم',area:'العاصمة',price:3.5,qty:21,ph:'p1',status:'open'});
+  S.urgent.push({id:'c1',name:'جهاز بخار للربو',area:'الجهراء',note:'نوبة ربو متكررة، يحتاج الجهاز الليلة',level:2,status:'verified',raised:0},{id:'c2',name:'جهاز أكسجين محمول',area:'حولي',note:'مريض خرج من المستشفى ويحتاج جهازاً',level:1,status:'verified',raised:0},{id:'c3',name:'دواء ضغط الدم (بروشتة)',area:'العاصمة',note:'انتهى الدواء وصاحب الحالة بلا دخل حالياً',level:1,status:'verified',raised:0});
+  log('النظام','تهيئة بيانات تجريبية');
+}
+seed();
+const ui={role:'user',user:{user:'u1'},tab:{},f:{},q:{},msg:null};const go=t=>{ui.tab[ui.role]=t};
+const ROLES=[['guest','زائر'],['user','مستخدم'],['pharmacist','الصيدلي'],['courier','متطوع التوصيل'],['charity','الجمعية'],['admin','الإدارة']];
+const TABS={guest:[['money','تبرع مالي'],['gmed','أهدي دواء'],['buy','أشتري دواء لمحتاج'],['gdev','أعير جهازاً'],['cases','الحالات العاجلة']],
+ user:[['tree','الشجرة'],['search','ابحث واطلب'],['give','أعطِ'],['mine','طلباتي وتبرعاتي']],
+ pharmacist:[['in','الفحص والاعتماد'],['rx','الروشتات والحالات'],['out','الصرف والتسليم'],['stock','المخزون'],['log','السجل']],
+ courier:[['tasks','مهامي'],['profile','ملفي']],
+ charity:[['dash','لوحة الجمعية'],['cases','توثيق الحالات'],['pharm','الصيدليات']],
+ admin:[['alerts','البلاغات والأنماط'],['set','الإعدادات'],['legal','القانوني والقرارات'],['audit','السجل']]};
+const tab=()=>ui.tab[ui.role]||TABS[ui.role][0][0];
+const cur=()=>U(ui.role==='user'?ui.user.user:{guest:'g0',pharmacist:'u5',courier:'u4',charity:'u6',admin:'u7'}[ui.role]);
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',3200)}
+const F=(k,v)=>{ui.f[k]=v};
+const val=k=>ui.f[k]??'';
+const med=id=>S.meds.find(m=>m.id===id), dev=id=>S.devices.find(d=>d.id===id);
+const sel=(k,opts,ph)=>`<select onchange="F('${k}',this.value)">${ph?`<option value="">${ph}</option>`:''}${opts.map(([v,l])=>`<option value="${esc(v)}"${val(k)===v?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+const inp=(k,type='text',extra='')=>`<input type="${type}" value="${esc(val(k))}" oninput="F('${k}',this.value)" ${extra}>`;
+function qrBox(seedStr){let h=0;for(const c of seedStr)h=(h*31+c.charCodeAt(0))>>>0;let s='';for(let i=0;i<81;i++){h=(h*1103515245+12345)>>>0;const corner=(i%9<3||i%9>5)&&(i<27||i>53)&&(i<27||i>53);s+=`<i class="${(h>>16)&1?'on':''}"></i>`}return `<div class="qr" aria-label="رمز QR">${s}</div>`}
+const medAvail=m=>m.status==='approved'&&daysLeft(m)>S.settings.safety;
+const stPill={registered:['بانتظار التسليم للصيدلية','warn'],received:['وصل للصيدلية، بانتظار الفحص','warn'],approved:['معتمد ومتاح','good'],rejected:['مرفوض','bad'],reserved:['محجوز','warn'],dispensed:['تم الصرف','good'],gone:['لم يعد متاحاً','bad']};
+const pill=s=>{const [t,c]=stPill[s]||[s,''];return `<span class="pill ${c}">${t}</span>`};
+const chainHtml=ch=>`<ul class="chain">${ch.map(e=>`<li>${esc(e.t)} · ${esc(e.by)}: ${esc(e.what)} <span dir="ltr">(${e.gps})</span></li>`).join('')}</ul>`;
+const V={};const A={};
+/* ---------- المانح ---------- */
+V.donor={
+ don(){const k=S.catalog[val('cat')];
+  return `<div class="card"><h2>تسجيل دواء للتبرع</h2><p class="muted">امسح الباركود أو اختر الدواء، ثم صوّر العبوة. يظهر الدواء للمحتاجين بعد فحص الصيدلي واعتماده.</p>
+  <div class="grid"><div style="display:grid;gap:10px">
+   <label>مسح باركود GS1 DataMatrix (محاكاة)<span class="row" style="flex-wrap:nowrap">${inp('code','text','placeholder="ألصق رقم المنتج" dir="ltr"')}<button class="btn alt" onclick="A.scan()">مسح</button></span></label>
+   <div class="chips" aria-label="أرقام تجريبية">${S.catalog.map((c,i)=>`<button onclick="F('code','${c.gtin}');A.scan()">${c.gtin.slice(-4)} ${esc(c.trade)}</button>`).join('')}</div>
+   <label>أو اختر من قاعدة الأدوية المعتمدة${sel('cat',S.catalog.map((c,i)=>[String(i),`${c.trade} (${c.generic}) ${c.strength}`]),'اختر الدواء')}</label>
+   ${k?`<div class="notice info">الاسم العلمي: <b>${esc(k.generic)}</b> · التركيز: ${esc(k.strength)} · الشكل: ${esc(k.form)}</div>`:''}
+   <div class="row"><label>الكمية (وحدات)${inp('qty','number','min="1"')}</label><label>تاريخ الانتهاء${inp('expiry','date')}</label></div>
+   <button class="btn alt" onclick="A.ocr()">قراءة تاريخ الانتهاء بالتصوير (OCR بديل)</button>
+   <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" ${val('opened')?'checked':''} onchange="F('opened',this.checked)">العبوة مفتوحة أو الشريط ناقص</label></div>
+  <div style="display:grid;gap:10px;align-content:start">
+   <h3>الصور الإلزامية</h3>
+   ${[['ph1','العلبة من الأمام'],['ph2','العلبة من الخلف'],['ph3','العبوة الداخلية'],['ph4','تاريخ الانتهاء بوضوح']].map(([x,l])=>`<label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" ${val(x)?'checked':''} onchange="F('${x}',this.checked)">${l}</label>`).join('')}
+   <label>أقرب صيدلية للجمعية${sel('ph',S.pharmacies.map(p=>[p.id,`${p.name} (${p.gov})`]),'اختر الصيدلية')}</label>
+   <label>طريقة التسليم${sel('mode',[['self','أسلّمه بنفسي'],['courier','عبر متطوع توصيل']])}</label>
+   <button class="btn" onclick="A.donate()">سجّل التبرع</button></div></div></div>`},
+ dev(){return `<div class="card"><h2>تبرع بجهاز طبي أو إعارته</h2><p class="muted">الأجهزة تنتقل من المانح إلى المحتاج مباشرة برمز تحقق.</p>
+  <div class="row"><label>الجهاز${sel('dname',[['كرسي متحرك','كرسي متحرك'],['عكازات طبية','عكازات'],['سرير طبي','سرير طبي'],['جهاز قياس ضغط','جهاز ضغط'],['جهاز قياس سكر','جهاز سكر']],'اختر')}</label>
+  <label>الحالة${sel('dcond',[['ممتازة','ممتازة'],['جيدة','جيدة'],['مقبولة','مقبولة']])}</label>
+  <label>المحافظة${sel('dgov',S.govs.map(g=>[g,g]),'اختر')}</label>
+  <label>النوع${sel('dmode',[['donate','تبرع'],['loan','إعارة (يُستخدم ثم يُرجع)']])}</label></div>
+  <label style="margin:10px 0;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" ${val('dph')?'checked':''} onchange="F('dph',this.checked)">أرفقت صور حالة الجهاز</label>
+  <button class="btn" onclick="A.addDev()">سجّل الجهاز</button></div>`},
+ mine(){const me=cur();const ms=S.meds.filter(m=>m.donor===me.id),ds=S.devices.filter(d=>d.donor===me.id);
+  return `<div class="card"><h2>أدويتي</h2><div class="grid">${ms.map(m=>`<div class="item"><div class="top"><b>${esc(m.trade)} · ${esc(m.generic)} ${esc(m.strength)}</b>${pill(m.status)}</div><span class="muted">الكمية ${m.qty} · ينتهي ${m.expiry} (${daysLeft(m)} يوم) · ${esc(P(m.pharmacy)?.name||'')}</span>${m.reason?`<div class="notice bad">سبب الرفض: ${esc(m.reason)}</div>`:''}${m.status==='approved'&&daysLeft(m)<=S.settings.safety?'<div class="notice warn">أُخفي من البحث لاقتراب الانتهاء</div>':''}${chainHtml(m.chain)}</div>`).join('')||'<p class="muted">لا توجد تبرعات بعد.</p>'}</div></div>
+  <div class="card"><div class="top" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2>أجهزتي</h2><button class="btn alt sm" onclick="A.ping()">محاكاة مرور أسبوعين (تذكير)</button></div>
+  <div class="grid">${ds.map(d=>`<div class="item"><div class="top"><b>${esc(d.name)} · ${esc(d.gov)}</b><span class="pill ${d.status==='available'&&d.pings<2?'good':'warn'}">${d.status==='available'?(d.pings>=2?'مخفي بانتظار تأكيدك':'متاح'):d.status==='reserved'?'محجوز':d.status==='loaned'?'معار':d.status==='gone'?'لم يعد متاحاً':'تم التسليم'}</span></div><span class="muted">${d.mode==='loan'?'إعارة':'تبرع'} · الحالة ${esc(d.cond)}</span>
+   ${d.status==='available'&&d.pings>=1?`<div class="notice warn">هل الجهاز ما زال متاحاً؟ (تذكير ${d.pings} من 2)<div class="acts"><button class="btn sm" onclick="A.still('${d.id}',true)">نعم</button><button class="btn alt sm" onclick="A.still('${d.id}',false)">لا، تم التبرع به</button></div></div>`:''}
+   ${d.status==='reserved'?`<label>رمز المستلم (6 أرقام)<span class="row" style="flex-wrap:nowrap">${inp('dv'+d.id,'text','dir="ltr" maxlength="6"')}<button class="btn sm" onclick="A.handDev('${d.id}')">تأكيد التسليم</button></span></label>`:''}
+   ${d.status==='loaned'?`<button class="btn alt sm" onclick="A.returnDev('${d.id}')">تم إرجاع الجهاز</button>`:''}${d.chain.length?chainHtml(d.chain):''}</div>`).join('')}</div></div>`}
+};
+A.scan=()=>{const c=S.catalog.findIndex(x=>x.gtin===val('code').trim());if(c<0){toast('الباركود غير موجود. اختر الدواء يدوياً.');return}
+  F('cat',String(c));F('qty',val('qty')||'30');F('expiry',fmt(Date.now()+540*DAY));F('batch','B'+(2300+c*7));render();toast('تمت قراءة اسم الدواء والتشغيلة وتاريخ الانتهاء. راجعها قبل الإرسال.')};
+A.ocr=()=>{F('expiry',fmt(Date.now()+500*DAY));render();toast('قرأ OCR تاريخ الانتهاء. تأكد منه يدوياً.')};
+A.donate=()=>{const me=cur(),k=S.catalog[val('cat')],f=ui.f;
+  if(S.blacklist.includes(me.id))return toast('حسابك موقوف بسبب بلاغات متكررة.');
+  if(!k)return toast('اختر الدواء أو امسح الباركود.');
+  if(k.schedule)return toast('مرفوض: الأدوية المخدرة والمؤثرات العقلية لا تُقبل نهائياً.');
+  if(k.cold)return toast('مقيّد: أدوية التبريد لا تُقبل من الأفراد في البداية.');
+  if(f.opened)return toast('مرفوض: العبوات المفتوحة أو الناقصة لا تُقبل.');
+  if(!(+f.qty>0)||!f.expiry)return toast('أدخل الكمية وتاريخ الانتهاء.');
+  const left=Math.floor((new Date(f.expiry)-now())/DAY);
+  if(left<=S.settings.safety)return toast(`الصلاحية المتبقية ${left} يوماً، وأقل من فترة الأمان (${S.settings.safety} يوماً).`);
+  if(!(f.ph1&&f.ph2&&f.ph3&&f.ph4))return toast('الصور الأربع إلزامية.');
+  if(!f.ph||!P(f.ph))return toast('اختر الصيدلية.');
+  const m={id:nid('m'),trade:k.trade,generic:k.generic,strength:k.strength,form:k.form,qty:+f.qty,expiry:f.expiry,batch:f.batch||'—',serial:'SN'+uid,donor:me.id,pharmacy:f.ph,status:'registered',mode:f.mode||'self',chain:[stamp('المانح','تسجيل التبرع')]};
+  S.meds.push(m);S.gifted++;
+  if(m.mode==='courier')S.tasks.push({id:nid('t'),type:'collect',ref:m.id,step:0,courier:null});
+  log(me.name,'سجّل تبرعاً: '+k.trade);['cat','code','qty','expiry','opened','ph1','ph2','ph3','ph4','ph','batch'].forEach(x=>delete ui.f[x]);
+  go(ui.role==='guest'?'gmed':'mine');render();toast(m.mode==='courier'?'تم التسجيل. سيستلمه متطوع التوصيل.':'تم التسجيل. سلّم الدواء للصيدلية ليفحصه الصيدلي.')};
+A.addDev=()=>{const f=ui.f;if(!f.dname||!f.dgov||!f.dph)return toast('اختر الجهاز والمحافظة وأرفق صور الحالة.');
+  S.gifted++;S.devices.push({id:nid('d'),name:f.dname,cond:f.dcond||'ممتازة',gov:f.dgov,mode:f.dmode||'donate',donor:cur().id,status:'available',pings:0,chain:[]});
+  log(cur().name,'سجّل جهازاً: '+f.dname);go(ui.role==='guest'?'gmed':'mine');render();toast('تم تسجيل الجهاز وظهر في البحث.')};
+A.ping=()=>{S.devices.filter(d=>d.status==='available').forEach(d=>d.pings++);log('النظام','إرسال تذكير دوري للمانحين');render();toast('أُرسل التذكير. بعد تذكيرين بلا رد يُخفى الجهاز.')};
+A.still=(id,y)=>{const d=dev(id);if(y)d.pings=0;else d.status='gone';render()};
+A.handDev=id=>{const d=dev(id),r=S.reqs.find(r=>r.dev===id&&r.status==='approved');if(val('dv'+id).trim()!==r.otp)return toast('الرمز غير صحيح.');
+  r.status='dispensed';d.status=d.mode==='loan'?'loaned':'given';d.chain.push(stamp('المانح','تسليم للمستلم بعد التحقق من الرمز'));log(cur().name,'سلّم '+d.name);render();toast('تم التسليم وتوثيقه.')};
+A.returnDev=id=>{const d=dev(id);d.status='available';d.pings=0;d.chain.push(stamp('المانح','إرجاع الجهاز'));render()};
+/* ---------- المحتاج ---------- */
+const reqCount=u=>S.reqs.filter(r=>r.user===u&&r.status!=='rejected'&&r.med&&now()-r.at<30*DAY).length;
+V.needy={
+ search(){const me=cur(),q=val('q').trim(),g=val('gov');
+  const res=S.meds.filter(m=>medAvail(m)&&m.qty>0&&(!q||m.generic.includes(q)||m.trade.includes(q))&&(!g||P(m.pharmacy).gov===g));
+  const ro=ui.f.ro?S.meds.find(m=>m.id===ui.f.ro):null;
+  return `<div class="card"><h2>ابحث عن دواء</h2><p class="muted">يمكنك البحث بالمادة الفعالة أو الاسم التجاري. تظهر الأدوية المعتمدة والصالحة فقط.</p>
+  <div class="row"><label>اسم الدواء${inp('q','search','placeholder="مثال: باراسيتامول"')}</label><label>المحافظة${sel('gov',S.govs.map(x=>[x,x]),'كل المحافظات')}</label><button class="btn" onclick="render()">بحث</button></div>
+  <p class="muted" style="margin-bottom:0">${reqCount(me.id)} من ${S.settings.maxReq} طلبات هذا الشهر ${me.verified?'<span class="pill good">حالة موثقة · أولوية في الصرف</span>':''}</p></div>
+  <div class="grid">${res.map(m=>`<div class="item"><div class="top"><b>${esc(m.trade)}</b><span class="pill good">متاح ${m.qty}</span></div><span>${esc(m.generic)} · ${esc(m.strength)} · ${esc(m.form)}</span><span class="muted">${esc(P(m.pharmacy).name)} · ${esc(P(m.pharmacy).gov)} · ينتهي بعد ${daysLeft(m)} يوماً</span><div class="acts"><button class="btn sm" onclick="F('ro','${m.id}');render()">اطلب</button></div></div>`).join('')||`<div class="card"><p>لا يوجد دواء متاح بهذه المواصفات.</p>${q?`<button class="btn alt" onclick="A.wait()">أبلغني عند توفره</button>`:''}</div>`}</div>
+  ${ro?`<div class="card"><h2>طلب ${esc(ro.trade)} (${esc(ro.generic)})</h2><p class="muted">ارفع صورة الروشتة. يقرأ OCR الاسم والجرعة والمدة، ويعتمدها الصيدلي. تُستخدم الروشتة مرة واحدة والكمية بقدرها.</p>
+   <div class="row"><label>رقم الروشتة${inp('rno','text','dir="ltr" placeholder="RX-2001"')}</label><label>المادة الفعالة في الروشتة${inp('rgen')}</label><label>الجرعة (وحدات يومياً)${inp('rper','number','min="1"')}</label><label>المدة (أيام)${inp('rday','number','min="1"')}</label></div>
+   <div class="row" style="margin-top:10px"><label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" ${val('rimg')?'checked':''} onchange="F('rimg',this.checked)">أرفقت صورة الروشتة</label>
+   <label>طريقة الاستلام${sel('rdel',[['pickup','من الصيدلية برمز QR'],...(me.age>=60?[['courier','توصيل (كبار السن)']]:[])])}</label>
+   <span class="acts"><button class="btn alt" onclick="F('rno','RX-'+(2000+Math.floor(Math.random()*900)));F('rgen','${esc(ro.generic)}');F('rper','2');F('rday','10');F('rimg',true);render()">تعبئة تجريبية (OCR)</button><button class="btn" onclick="A.request()">أرسل الطلب</button></span></div></div>`:''}`},
+ dev(){const ds=S.devices.filter(d=>d.status==='available'&&d.pings<2);
+  return `<div class="card"><h2>الأجهزة الطبية المتاحة</h2><div class="grid">${ds.map(d=>`<div class="item"><div class="top"><b>${esc(d.name)}</b><span class="pill">${d.mode==='loan'?'إعارة':'تبرع'}</span></div><span class="muted">${esc(d.gov)} · الحالة ${esc(d.cond)}</span><div class="acts"><button class="btn sm" onclick="A.reqDev('${d.id}')">اطلب</button></div></div>`).join('')||'<p class="muted">لا توجد أجهزة متاحة.</p>'}</div></div>`},
+ req(){const me=cur(),rs=S.reqs.filter(r=>r.user===me.id).reverse();
+  return `<div class="card"><h2>طلباتي</h2><div class="grid">${rs.map(r=>{const m=r.med&&med(r.med),d=r.dev&&dev(r.dev);const stx={pending:['بانتظار اعتماد الصيدلي','warn'],approved:['معتمد، جاهز للاستلام','good'],rejected:['مرفوض','bad'],dispensed:['تم الاستلام','good']}[r.status];
+   return `<div class="item"><div class="top"><b>${m?esc(m.trade)+' · '+r.qty+' وحدة':esc(d.name)}</b><span class="pill ${stx[1]}">${stx[0]}</span></div>${r.reason?`<div class="notice bad">${esc(r.reason)}</div>`:''}
+   ${r.status==='approved'?`<div class="row" style="flex-wrap:nowrap;align-items:center">${qrBox(r.otp+r.id)}<div>رمز التسليم<br><span class="code">${r.otp}</span><div class="muted">${m?(r.delivery==='courier'?'سيصلك مع متطوع توصيل':'أبرزه للصيدلي: '+esc(P(m.pharmacy).name)):'أعطه للمانح عند الاستلام'}</div></div></div>`:''}
+   ${m?`<div class="muted">${esc(P(m.pharmacy).name)}</div>`:''}</div>`}).join('')||'<p class="muted">لا توجد طلبات.</p>'}</div></div>
+  <div class="card"><h3>قائمة الانتظار</h3>${S.wait.filter(w=>w.user===me.id).map(w=>`<span class="pill warn">${esc(w.q)}</span> `).join('')||'<span class="muted">لا يوجد.</span>'}</div>`}
+};
+A.wait=()=>{S.wait.push({user:cur().id,q:val('q')});toast('سنخطرك فور توفره.');render()};
+A.request=()=>{const me=cur(),m=med(ui.f.ro),f=ui.f;
+  if(S.blacklist.includes(me.id))return toast('حسابك موقوف بسبب بلاغات متكررة.');
+  if(!f.rno||!f.rimg||!(+f.rper>0)||!(+f.rday>0))return toast('أكمل بيانات الروشتة وأرفق صورتها.');
+  if(S.rx.some(x=>x.no===f.rno.trim()&&x.status!=='rejected'))return toast('هذه الروشتة مستخدمة سابقاً ولا يمكن استخدامها مرة ثانية.');
+  if(f.rgen.trim()!==m.generic)return toast('المادة الفعالة في الروشتة لا تطابق هذا الدواء.');
+  if(reqCount(me.id)>=S.settings.maxReq)return toast('بلغت الحد الأقصى للطلبات هذا الشهر.');
+  const q=Math.min(m.qty,+f.rper*+f.rday);const rx={id:nid('x'),no:f.rno.trim(),user:me.id,generic:m.generic,perDay:+f.rper,days:+f.rday,status:'pending'};S.rx.push(rx);
+  m.qty-=q;if(m.qty===0)m.status='reserved';
+  S.reqs.push({id:nid('r'),user:me.id,med:m.id,rx:rx.id,qty:q,status:'pending',delivery:f.rdel||'pickup',at:now()});
+  const same=S.reqs.filter(r=>r.user===me.id&&r.med&&med(r.med).generic===m.generic&&now()-r.at<30*DAY).length;
+  if(same>=2&&!S.flags.some(x=>x.user===me.id&&x.generic===m.generic))S.flags.push({id:nid('f'),user:me.id,generic:m.generic,why:'تكرار طلب نفس الدواء بشكل غير طبيعي'});
+  log(me.name,'طلب '+m.trade+' بروشتة '+rx.no);['ro','rno','rgen','rper','rday','rimg','rdel'].forEach(x=>delete ui.f[x]);go('mine');render();
+  toast(q<+f.rper*+f.rday?`الكمية المتاحة ${q} وحدة فقط.`:`حُددت الكمية بقدر الروشتة: ${q} وحدة.`)};
+A.reqDev=id=>{const d=dev(id);d.status='reserved';S.reqs.push({id:nid('r'),user:cur().id,dev:id,status:'approved',otp:otp(),at:now()});log(cur().name,'طلب '+d.name);go('mine');render();toast('تم الحجز. اعرض الرمز على المانح عند الاستلام.')};
+/* ---------- الصيدلي ---------- */
+const myph=()=>ui.f.myph||'p1';
+const phSel=()=>`<label>الصيدلية${sel('myph',S.pharmacies.map(p=>[p.id,`${p.name} (${p.gov})`]))}</label>`;
+const rejectReasons=['عبوة تالفة أو مفتوحة','تاريخ الانتهاء غير مطابق','دواء غير مطابق للبيانات','أخرى'];
+V.pharmacist={
+ in(){const ms=S.meds.filter(m=>m.pharmacy===myph()&&['registered','received'].includes(m.status));
+  return `<div class="card">${phSel()}</div><div class="card"><h2>الدواء الوارد للفحص</h2><div class="grid">${ms.map(m=>`<div class="item"><div class="top"><b>${esc(m.trade)} · ${esc(m.generic)} ${esc(m.strength)}</b>${pill(m.status)}</div><span class="muted">الكمية ${m.qty} · تشغيلة ${esc(m.batch)} · ينتهي ${m.expiry} · المانح ${esc(U(m.donor).name)}</span>
+  ${m.status==='registered'?(m.mode==='courier'?'<div class="notice info">في الطريق مع متطوع التوصيل</div>':`<div class="acts"><button class="btn sm" onclick="A.recv('${m.id}')">استلمت العبوة (مسح QR المانح)</button></div>`):
+  `${CH_DON.map((c,i)=>chk('ck'+m.id+i,c)).join('')}<label>سبب الرفض (عند الرفض)${sel('rr'+m.id,rejectReasons.map(x=>[x,x]))}</label><div class="acts"><button class="btn sm" onclick="A.inspect('${m.id}',true)">اعتماد الصلاحية والسلامة</button><button class="btn bad sm" onclick="A.inspect('${m.id}',false)">رفض</button></div>`}</div>`).join('')||'<p class="muted">لا يوجد دواء بانتظار الفحص.</p>'}</div></div>`},
+ rx(){const rs=S.reqs.filter(r=>r.med&&r.status==='pending'&&med(r.med).pharmacy===myph());
+  return `<div class="card">${phSel()}</div><div class="card"><h2>روشتات بانتظار الاعتماد</h2><div class="grid">${rs.map(r=>{const m=med(r.med),x=S.rx.find(x=>x.id===r.rx),u=U(r.user);return `<div class="item"><div class="top"><b>${esc(u.name)}</b>${u.verified?'<span class="pill good">حالة موثقة</span>':''}</div><span>روشتة <span class="code">${esc(x.no)}</span></span><span class="muted">${esc(x.generic)} · ${x.perDay}/يوم × ${x.days} يوم · الكمية المصروفة ${r.qty} من ${esc(m.trade)}</span>${r.delivery==='courier'?'<span class="pill">توصيل</span>':''}${CH_RX.map((c,i)=>chk('rk'+r.id+i,c)).join('')}<label>سبب الرفض${sel('xr'+r.id,['بيانات الروشتة غير واضحة','الروشتة لا تطابق الدواء','شبهة احتيال'].map(x=>[x,x]))}</label><div class="acts"><button class="btn sm" onclick="A.rxOk('${r.id}')">اعتماد الروشتة</button><button class="btn bad sm" onclick="A.rxNo('${r.id}')">رفض</button></div></div>`}).join('')||'<p class="muted">لا توجد روشتات معلقة.</p>'}</div></div>`},
+ out(){const rs=S.reqs.filter(r=>r.med&&r.status==='approved'&&med(r.med).pharmacy===myph()).sort((a,b)=>(U(b.user).verified?1:0)-(U(a.user).verified?1:0));
+  return `<div class="card">${phSel()}</div><div class="card"><h2>الصرف برمز QR / OTP</h2><p class="muted">لا يتم الصرف بدون الرمز. الحالات الموثقة تظهر أولاً.</p><div class="grid">${rs.map(r=>{const m=med(r.med);return `<div class="item"><div class="top"><b>${esc(U(r.user).name)}</b>${U(r.user).verified?'<span class="pill good">أولوية</span>':''}</div><span>${esc(m.trade)} · ${r.qty} وحدة</span>${r.delivery==='courier'?'<div class="notice info">بانتظار متطوع التوصيل</div>':`<label>رمز المحتاج${inp('ot'+r.id,'text','dir="ltr" maxlength="6"')}</label><div class="acts"><button class="btn sm" onclick="A.dispense('${r.id}')">تحقق وصرف</button></div>`}</div>`}).join('')||'<p class="muted">لا توجد طلبات جاهزة.</p>'}</div></div>`},
+ stock(){const ms=S.meds.filter(m=>m.pharmacy===myph()&&['approved','reserved','dispensed'].includes(m.status));
+  return `<div class="card">${phSel()}</div><div class="card scroll"><h2>المخزون</h2><table><tr><th>الدواء</th><th>الكمية</th><th>الانتهاء</th><th>الحالة</th></tr>${ms.map(m=>`<tr><td>${esc(m.trade)} (${esc(m.generic)})</td><td>${m.qty}</td><td>${m.expiry}</td><td>${medAvail(m)&&m.qty>0?'<span class="pill good">ظاهر في البحث</span>':daysLeft(m)<=S.settings.safety?'<span class="pill warn">مخفي: قرب الانتهاء</span>':'<span class="pill">غير متاح</span>'}</td></tr>`).join('')}</table></div>`}
+};
+A.recv=id=>{const m=med(id);m.status='received';m.chain.push(stamp('الصيدلي','استلام العبوة من المانح'));render()};
+A.inspect=(id,ok)=>{const m=med(id);
+  if(ok){if(!CH_DON.every((c,i)=>val('ck'+id+i)))return toast('أكمل بنود الفحص الأربعة قبل الاعتماد.');if(daysLeft(m)<=S.settings.safety)return toast(`الصلاحية المتبقية ${daysLeft(m)} يوماً وأقل من الحد (${S.settings.safety} يوماً). لا يمكن الاعتماد.`);pl().reviewed++;pl().approved++;m.status='approved';m.chain.push(stamp('الصيدلي','فحص واعتماد'));const n=S.wait.filter(w=>m.generic.includes(w.q)||m.trade.includes(w.q)).length;log(cur().name,'اعتمد '+m.trade);toast(n?`تم الاعتماد وأُخطر ${n} من قائمة الانتظار.`:'تم الاعتماد وظهر في البحث.');S.wait=S.wait.filter(w=>!(m.generic.includes(w.q)||m.trade.includes(w.q)))}
+  else{pl().reviewed++;pl().rejected++;m.status='rejected';m.reason=val('rr'+id)||rejectReasons[0];m.chain.push(stamp('الصيدلي','رفض: '+m.reason));log(cur().name,'رفض '+m.trade)}render()};
+A.rxOk=id=>{if(!CH_RX.every((c,i)=>val('rk'+id+i)))return toast('أكمل بنود فحص الروشتة.');const r=S.reqs.find(x=>x.id===id),m=med(r.med),x=S.rx.find(x=>x.id===r.rx);x.status='consumed';r.status='approved';r.otp=otp();
+  m.chain.push(stamp('الصيدلي','اعتماد الروشتة '+x.no+' (مصروفة، لا تُستخدم ثانية)'));
+  if(r.delivery==='courier')S.tasks.push({id:nid('t'),type:'deliver',ref:r.id,step:0,courier:null});pl().reviewed++;pl().approved++;log(cur().name,'اعتمد روشتة '+x.no);render();toast('اعتُمدت الروشتة وصدر رمز التسليم للمحتاج.')};
+A.rxNo=id=>{const r=S.reqs.find(x=>x.id===id),m=med(r.med),x=S.rx.find(x=>x.id===r.rx);r.status='rejected';r.reason=val('xr'+id)||'بيانات الروشتة غير واضحة';x.status='rejected';m.qty+=r.qty;if(m.status==='reserved')m.status='approved';pl().reviewed++;pl().rejected++;log(cur().name,'رفض روشتة '+x.no);render()};
+A.dispense=id=>{const r=S.reqs.find(x=>x.id===id),m=med(r.med);if(val('ot'+id).trim()!==r.otp)return toast('الرمز غير صحيح. لا يتم الصرف بدونه.');
+  r.status='dispensed';m.chain.push(stamp('الصيدلي','صرف '+r.qty+' وحدة للمحتاج بعد مسح الرمز'));pl().dispensed++;log(cur().name,'صرف '+m.trade);render();toast('تم الصرف وتوثيقه.')};
+/* ---------- المندوب ---------- */
+const stepNames={collect:['قبول المهمة','مسح QR المانح (استلام)','مسح QR الصيدلية (تسليم)'],deliver:['قبول المهمة','مسح QR الصيدلية (استلام الكيس المختوم)','تسليم للمحتاج برمز التحقق']};
+V.courier={
+ tasks(){const me=cur();const ts=S.tasks.filter(t=>t.step<3&&(!t.courier||t.courier===me.id));
+  return `<div class="card"><h2>مهام التوصيل</h2><p class="muted">كل مسحة تسجل الوقت والموقع. صورة الإثبات إلزامية عند كل نقطة. الكيس مختوم برقم الطلب.</p><div class="grid">${ts.map(t=>{const r=t.type==='collect'?null:S.reqs.find(x=>x.id===t.ref),m=med(t.type==='collect'?t.ref:r.med);
+   return `<div class="item"><div class="top"><b>${t.type==='collect'?'نقل تبرع إلى الصيدلية':'توصيل دواء لمحتاج'}</b><span class="pill">${t.step===0?'جديدة':'قيد التنفيذ'}</span></div><span>${esc(m.trade)} · ${esc(P(m.pharmacy).name)}</span><span class="muted">ختم الكيس: <span class="code">${esc(t.id.toUpperCase())}</span></span>
+   ${t.step>0?`<label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" ${val('pf'+t.id+t.step)?'checked':''} onchange="F('pf${t.id}${t.step}',this.checked)">التقطت صورة إثبات</label>`:''}
+   ${t.type==='deliver'&&t.step===2?`<label>رمز المحتاج${inp('co'+t.id,'text','dir="ltr" maxlength="6"')}</label>`:''}
+   <div class="acts"><button class="btn sm" onclick="A.step('${t.id}')">${stepNames[t.type][t.step]}</button></div></div>`}).join('')||'<p class="muted">لا توجد مهام الآن.</p>'}</div></div>`},
+ profile(){const me=cur();return `<div class="card"><h2>${esc(me.name)}</h2><div class="stats"><div class="stat"><b>${me.rating}</b>التقييم</div><div class="stat"><b>${me.trips}</b>رحلات</div><div class="stat"><b>✓</b>هوية ورخصة قيادة موثقة</div></div></div>`}
+};
+A.step=id=>{const t=S.tasks.find(x=>x.id===id),me=cur();
+  if(t.step>0&&!val('pf'+id+t.step))return toast('صورة الإثبات مطلوبة.');
+  const r=t.type==='deliver'?S.reqs.find(x=>x.id===t.ref):null,m=med(t.type==='collect'?t.ref:r.med);
+  if(t.step===0){t.courier=me.id;t.step=1;render();return}
+  if(t.type==='collect'){m.chain.push(stamp('المندوب '+me.name,t.step===1?'استلام من المانح':'تسليم للصيدلية'));if(t.step===2)m.status='received'}
+  else{if(t.step===2&&val('co'+id).trim()!==r.otp)return toast('رمز المحتاج غير صحيح.');
+    m.chain.push(stamp('المندوب '+me.name,t.step===1?'استلام من الصيدلية':'تسليم للمحتاج'));if(t.step===2){r.status='dispensed';me.trips++}}
+  t.step++;log(me.name,'خطوة توصيل');render();toast('سُجلت الخطوة بالوقت والموقع.')};
+/* ---------- الجمعية ---------- */
+V.charity={
+ dash(){const ms=S.meds,d=S.reqs.filter(r=>r.status==='dispensed');
+  return `<div class="stats"><div class="stat"><b>${ms.length}</b>تبرعات مسجلة</div><div class="stat"><b>${ms.filter(medAvail).length}</b>أدوية متاحة الآن</div><div class="stat"><b>${d.length}</b>عمليات صرف</div><div class="stat"><b>${S.devices.length}</b>أجهزة طبية</div></div>
+  <div class="card scroll"><h2>النشاط حسب المحافظة</h2><table><tr><th>المحافظة</th><th>الصيدليات</th><th>أدوية متاحة</th><th>أجهزة متاحة</th></tr>${S.govs.map(g=>`<tr><td>${g}</td><td>${S.pharmacies.filter(p=>p.gov===g).length}</td><td>${ms.filter(m=>medAvail(m)&&P(m.pharmacy).gov===g).reduce((a,m)=>a+m.qty,0)}</td><td>${S.devices.filter(x=>x.gov===g&&x.status==='available').length}</td></tr>`).join('')}</table></div>`},
+ cases(){return `<div class="card"><h2>توثيق الحالات المحتاجة</h2><p class="muted">الأسر المسجلة لدى الجمعية تحصل على شارة وأولوية في الصرف.</p><div class="grid">${S.users.filter(u=>u.role==='user').map(u=>`<div class="item"><div class="top"><b>${esc(u.name)}</b>${u.verified?'<span class="pill good">حالة موثقة</span>':'<span class="pill">غير موثقة</span>'}</div><span class="muted">${esc(u.gov)}</span><div class="acts"><button class="btn alt sm" onclick="A.verify('${u.id}')">${u.verified?'إلغاء التوثيق':'توثيق الحالة'}</button></div></div>`).join('')}</div></div>`},
+ pharm(){return `<div class="card"><h2>صيدليات الجمعية</h2>${S.govs.map(g=>`<p><b>${g}</b>: ${S.pharmacies.filter(p=>p.gov===g).map(p=>esc(p.name)).join('، ')}</p>`).join('')}</div>`}
+};
+A.verify=id=>{const u=U(id);u.verified=!u.verified;log('الجمعية',(u.verified?'وثّقت حالة ':'ألغت توثيق ')+u.name);render()};
+/* ---------- الإدارة ---------- */
+V.admin={
+ alerts(){return `<div class="card"><h2>أنماط مشبوهة</h2><div class="grid">${S.flags.map(f=>`<div class="item"><div class="top"><b>${esc(U(f.user).name)}</b><span class="pill bad">تنبيه</span></div><span>${esc(f.generic)}: ${esc(f.why)}</span><div class="acts"><button class="btn bad sm" onclick="A.ban('${f.user}','${f.id}')">إدراج في القائمة السوداء</button><button class="btn alt sm" onclick="A.dismiss('${f.id}')">تجاهل</button></div></div>`).join('')||'<p class="muted">لا توجد تنبيهات. تظهر هنا عند تكرار طلب نفس الدواء.</p>'}</div></div>
+  <div class="card"><h2>القائمة السوداء</h2>${S.blacklist.map(u=>`<p>${esc(U(u).name)} <button class="btn alt sm" onclick="A.unban('${u}')">رفع الإيقاف</button></p>`).join('')||'<p class="muted">فارغة.</p>'}</div>`},
+ set(){return `<div class="card"><h2>الإعدادات</h2><div class="row"><label>فترة الأمان قبل الانتهاء (أيام)<input type="number" min="0" value="${S.settings.safety}" onchange="S.settings.safety=+this.value;toast('تم الحفظ')"></label><label>الحد الأقصى للطلبات شهرياً<input type="number" min="1" value="${S.settings.maxReq}" onchange="S.settings.maxReq=+this.value;toast('تم الحفظ')"></label></div></div>
+  <div class="card"><h3>محاكاة الوقت</h3><p class="muted">التاريخ الحالي في النموذج: ${fmt(now())}. قدّم الوقت لترى الإخفاء التلقائي للأدوية القريبة من الانتهاء.</p><button class="btn alt" onclick="S.offset+=30;log('الإدارة','تقديم الوقت 30 يوماً');render()">قدّم 30 يوماً</button> <button class="btn alt" onclick="S.offset=0;render()">إعادة</button></div>`},
+ audit(){return `<div class="card scroll"><h2>سجل العمليات</h2><table><tr><th>الوقت</th><th>الفاعل</th><th>العملية</th></tr>${S.audit.slice(0,60).map(a=>`<tr><td>${esc(a.t)}</td><td>${esc(a.who)}</td><td>${esc(a.txt)}</td></tr>`).join('')}</table></div>`}
+};
+A.ban=(u,f)=>{S.blacklist.push(u);S.flags=S.flags.filter(x=>x.id!==f);log('الإدارة','أدرج '+U(u).name+' في القائمة السوداء');render()};
+A.dismiss=f=>{S.flags=S.flags.filter(x=>x.id!==f);render()};
+A.unban=u=>{S.blacklist=S.blacklist.filter(x=>x!==u);render()};
+/* ===== الإضافات الموحدة: الزائر، الشجرة، الحالات العاجلة، القانوني ===== */
+const CH_DON=['العلبة مقفولة','الصلاحية ضمن الحد المقبول','التخزين سليم','الاسم مطابق للتسجيل'];
+const CH_RX=['الروشتة حديثة وواضحة','الدواء مطابق للروشتة'];
+const CH_URG=['التقرير الطبي صحيح','الحالة تستدعي الأولوية'];
+function chk(k,t){return `<label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" ${val(k)?'checked':''} onchange="F('${k}',this.checked)">${esc(t)}</label>`}
+function pl(){const k=ui.f.myph||'p1';return S.plog[k]??(S.plog[k]={reviewed:0,approved:0,rejected:0,dispensed:0})}
+A.theme=()=>{const r=document.documentElement,a=r.getAttribute('data-theme');const dark=a==='dark'||(!a&&matchMedia('(prefers-color-scheme: dark)').matches);r.setAttribute('data-theme',dark?'light':'dark')};
+const money=n=>(+n).toFixed(n%1?1:0)+' د.ك';
+/* ---------- الحالات العاجلة ---------- */
+function urgList(){const cs=S.urgent.filter(c=>c.status==='verified').sort((a,b)=>b.level-a.level);
+  return `<div class="card"><h2>الحالات العاجلة</h2><p class="muted">تظهر أولاً بعد تحقق الفريق من التقرير الطبي. بدون أسماء أو صور لحماية الخصوصية.</p><div class="grid">${cs.map(c=>`<div class="item"><div class="top"><b>${esc(c.name)}</b><span class="pill ${c.level>1?'bad':'warn'}">${c.level>1?'عاجل جداً':'عاجل'}</span></div><span>${esc(c.note)}</span><span class="muted">${esc(c.area)}${c.raised?` · تجمّع ${money(c.raised)}`:''}</span><div class="acts"><button class="btn sm" onclick="A.fund('${c.id}',5)">أساهم بـ 5 دنانير</button></div></div>`).join('')||'<p class="muted">لا توجد حالات موثقة.</p>'}</div></div>`}
+A.fund=(id,n)=>{const c=S.urgent.find(x=>x.id===id);c.raised+=n;S.funds.total+=n;S.gifted++;log(cur().name,'ساهم في حالة عاجلة');render();toast('شكراً لك. وصلت مساهمتك للحالة. (تجريبي، لا يُدفع شيء)')};
+A.urg=()=>{const f=ui.f,me=cur();if(!f.un||!f.ua)return toast('اكتب ما تحتاجه واختر المنطقة.');
+  if(!f.urep)return toast('التقرير الطبي إلزامي للحالة العاجلة.');if(!f.ucons)return toast('وافق على أن يراه الفريق والصيدلي فقط.');
+  S.urgent.push({id:nid('c'),name:f.un,area:f.ua,note:f.unote||'',level:1,status:'pending',by:me.id,raised:0});log(me.name,'أرسل حالة عاجلة');
+  ['un','ua','unote','urep','ucons'].forEach(x=>delete ui.f[x]);render();toast('وصلت الحالة للمراجعة. لا تظهر على الشجرة قبل التحقق.')};
+/* ---------- الزائر ---------- */
+V.guest={
+ money(){const a=+val('amt')||0;
+  return `<div class="grid"><div class="card"><h2>تبرع مالي</h2><p class="muted">بدون حساب وبدون بيانات. اختر مبلغاً أو اكتب مبلغاً حراً.</p>
+  <div class="chips" style="margin-bottom:10px">${[1,2,5].map(n=>`<button style="direction:rtl;font-size:14px;padding:6px 14px" onclick="F('amt','${n}');render()">${n} دينار</button>`).join('')}</div>
+  <div class="row"><label>مبلغ آخر (دينار)${inp('amt','number','min="0.5" step="0.5"')}</label><button class="btn" onclick="A.give()">تبرع${a>0?' بـ '+money(a):''}</button></div>
+  <div class="notice warn" style="margin-top:10px">الزر تجريبي ولا يدفع شيئاً. الجمع الفعلي للمال يلزمه جهة مرخصة أو جمعية شريكة (المرسوم بقانون 87 لسنة 2026).</div></div>
+  <div class="card"><h3>الشفافية: أين صُرفت التبرعات؟</h3><div class="stats"><div class="stat"><b>${S.funds.total}</b>دينار تجمّع</div><div class="stat"><b>${S.funds.spent}</b>دينار صُرف على أدوية</div></div><p class="muted">يُدفع ثمن كل دواء للصيدلية مباشرة، وليس للمنصة.</p></div></div>`},
+ gmed(){return `<div class="notice info">زائر بدون حساب. إهداؤك يذهب إلى طابور فحص الصيدلي، ولا يظهر للمحتاجين قبل اعتماده.</div>`+V.donor.don()},
+ gdev(){return V.donor.dev()},
+ buy(){const ns=S.needs.filter(n=>n.status==='open');
+  return `<div class="card"><h2>أشتري دواء لمحتاج</h2><p class="muted">اختر دواءً يحتاجه مريض. يُدفع ثمنه للصيدلية ويظهر عند الصيدلي ليسلّمه بعد مراجعة روشتة المستفيد.</p><div class="grid">${ns.map(n=>`<div class="item"><div class="top"><b>${esc(n.name)}</b><span class="pill">${money(n.price)}</span></div><span class="muted">${n.qty} وحدة · ${esc(n.area)} · ${esc(P(n.ph).name)}</span><div class="acts"><button class="btn sm" onclick="A.buy('${n.id}')">ادفع ثمنه للصيدلية</button></div></div>`).join('')||'<p class="muted">لا توجد احتياجات مفتوحة الآن.</p>'}</div></div>`},
+ cases(){return urgList()}
+};
+A.give=()=>{const a=+val('amt');if(!(a>0))return toast('اختر مبلغاً أولاً.');S.funds.total+=a;S.gifted++;log(cur().name,'تبرع مالي '+a);delete ui.f.amt;render();toast('جزاك الله خيراً. وصلتنا مساهمتك. (تجريبي)')};
+A.buy=id=>{const n=S.needs.find(x=>x.id===id);n.status='bought';S.buys.push({id:nid('b'),need:id,price:n.price,ph:n.ph,status:'paid'});S.gifted++;log(cur().name,'اشترى '+n.name+' لمحتاج');render();toast('تم الدفع للصيدلية. سيظهر عند الصيدلي في تبويب الصرف والتسليم.')};
+/* ---------- المستخدم: الشجرة ---------- */
+const stage=n=>n>=10?['معطاءة',10]:n>=6?['مثمرة',10]:n>=3?['شجرة فتية',6]:['شتلة',3];
+function fruitsData(){const m=S.meds.filter(x=>medAvail(x)&&x.qty>0).slice(0,3),d=S.devices.filter(x=>x.status==='available'&&x.pings<2).slice(0,3),u=S.urgent.filter(c=>c.status==='verified').sort((a,b)=>b.level-a.level).slice(0,1);
+  const SL={m:[[252,100],[296,206],[204,150]],d:[[108,100],[64,206],[156,150]],u:[[180,102]]};
+  return [...m.map((x,i)=>({k:'m',id:x.id,t:x.trade,xy:SL.m[i]})),...d.map((x,i)=>({k:'d',id:x.id,t:x.name,xy:SL.d[i]})),...u.map((x,i)=>({k:'u',id:x.id,t:x.name,xy:SL.u[i]}))]}
+V.user={
+ tree(){const me=cur(),n=S.meds.filter(m=>m.donor===me.id).length+S.devices.filter(d=>d.donor===me.id).length;const [sn,nx]=stage(n),fr=fruitsData(),sel=ui.f.fr&&fr.find(x=>x.id===ui.f.fr);
+  const svg=`<svg class="tree" viewBox="0 0 360 440" role="img" aria-label="شجرة العطاء: فرع للأدوية وفرع للأجهزة"><ellipse cx="180" cy="404" rx="160" ry="20" fill="#8fcb98"/><path d="M156 404C168 384 170 344 169 300h22c-1 44 3 84 15 104z" fill="#8a5a3b"/><path d="M180 306V196" stroke="#8a5a3b" stroke-width="18" stroke-linecap="round"/><path d="M190 308C216 292 246 272 268 214" stroke="#8a5a3b" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M170 308C144 292 114 272 92 214" stroke="#8a5a3b" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <g style="transform-origin:180px 210px;transform:scale(${1+Math.min(n,10)*.012})"><g fill="#3f8a4c"><circle cx="268" cy="162" r="52"/><circle cx="306" cy="188" r="36"/><circle cx="234" cy="190" r="38"/><circle cx="92" cy="162" r="52"/><circle cx="54" cy="188" r="36"/><circle cx="126" cy="190" r="38"/></g><g fill="#4f9d5a"><circle cx="180" cy="92" r="56"/><circle cx="142" cy="116" r="40"/><circle cx="218" cy="116" r="40"/><circle cx="180" cy="56" r="36"/></g><g fill="#67b36f" opacity=".85"><circle cx="262" cy="150" r="30"/><circle cx="98" cy="150" r="30"/><circle cx="180" cy="86" r="30"/></g></g>
+  <g><rect x="206" y="288" width="88" height="28" rx="14" fill="#1f5a33"/><text x="250" y="307" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="IBM Plex Sans Arabic,Tahoma">أدوية</text><rect x="66" y="288" width="88" height="28" rx="14" fill="#1f5a33"/><text x="110" y="307" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="IBM Plex Sans Arabic,Tahoma">أجهزة</text></g>
+  ${fr.map(f=>`<g class="fr ${f.k==='u'?'pulse':''}" tabindex="0" role="button" aria-label="${esc(f.t)}" onclick="F('fr','${f.id}');render()" onkeydown="if(event.key==='Enter')this.dispatchEvent(new Event('click'))"><circle class="fb" cx="${f.xy[0]}" cy="${f.xy[1]}" r="${f.k==='u'?17:15}" fill="${f.k==='u'?'#d9534f':'#f08a24'}"/><text x="${f.xy[0]}" y="${f.xy[1]+5}" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">${f.k==='m'?'+':f.k==='d'?'•':'!'}</text></g>`).join('')}</svg>`;
+  let panel='';if(sel){const it=sel.k==='m'?med(sel.id):sel.k==='d'?dev(sel.id):S.urgent.find(c=>c.id===sel.id);
+    panel=`<div class="item" style="margin-top:10px"><div class="top"><b>${esc(sel.t)}</b><span class="pill ${sel.k==='u'?'bad':'good'}">${sel.k==='u'?'حالة عاجلة':sel.k==='m'?'دواء فحصه صيدلي':'جهاز طبي'}</span></div>
+    <span class="muted">${sel.k==='m'?`${esc(it.generic)} ${esc(it.strength)} · ${esc(P(it.pharmacy).name)} · ينتهي بعد ${daysLeft(it)} يوماً`:sel.k==='d'?`${esc(it.gov)} · الحالة ${esc(it.cond)} · ${it.mode==='loan'?'إعارة':'تبرع'}`:esc(it.note)}</span>
+    <div class="acts">${sel.k==='m'?`<button class="btn sm" onclick="go('search');F('ro','${sel.id}');F('q','');render()">أحتاجه</button>`:sel.k==='d'?`<button class="btn sm" onclick="A.reqDev('${sel.id}')">أحتاجه</button>`:`<button class="btn sm" onclick="A.fund('${sel.id}',5)">أساهم بـ 5 دنانير</button>`}<button class="btn alt sm" onclick="delete ui.f.fr;render()">إغلاق</button></div></div>`}
+  return `<div class="card"><div class="top" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2>شجرة العطاء</h2><span class="pill good">تم إهداء ${S.gifted} عنصراً هذا الشهر</span></div>
+  <p class="muted">كل ثمرة شيء متاح فعلاً. فرع الأدوية على اليمين والأجهزة على اليسار. الحالة العاجلة تنبض في الأعلى. اضغط ثمرة لترى التفاصيل.</p><div class="treebox">${svg}</div>${panel}
+  <div style="margin-top:12px"><div class="top" style="display:flex;justify-content:space-between"><b>مرحلة شجرتك: ${sn}</b><span class="muted">${n} من ${nx} أوراق</span></div><div class="bar2"><i style="width:${Math.min(100,n/nx*100)}%"></i></div><p class="muted" style="margin:4px 0 0">كل إهداء تسجله يضيف ورقة. المراحل: شتلة، فتية (3)، مثمرة (6)، معطاءة (10).</p></div></div>`+urgList()},
+ search(){return V.needy.search()+V.needy.dev()},
+ give(){const g=val('gv')||'med';
+  const tabs=`<div class="chips" style="margin-bottom:10px">${[['med','أهدي دواء'],['dev','أعير جهازاً'],['urg','عندي حالة عاجلة']].map(([k,l])=>`<button style="direction:rtl;font-size:14px;padding:6px 14px;${g===k?'background:var(--brand);color:#fff;border-color:var(--brand)':''}" onclick="F('gv','${k}');render()">${l}</button>`).join('')}</div>`;
+  if(g==='dev')return tabs+V.donor.dev();
+  if(g==='urg')return tabs+`<div class="card"><h2>حالة عاجلة</h2><p class="muted">تظهر أولاً بعد تحقق الفريق. التقرير الطبي إلزامي، ولا تُعرض الأسماء أو الصور.</p><div class="row"><label>ما تحتاجه${inp('un')}</label><label>المنطقة${sel('ua',S.govs.map(x=>[x,x]),'اختر')}</label></div><label style="margin:10px 0">وصف مختصر${inp('unote')}</label>${chk('urep','أرفقت تقريراً طبياً')}${chk('ucons','أوافق أن يراه الفريق والصيدلي فقط')}<button class="btn" style="margin-top:10px" onclick="A.urg()">أرسل للمراجعة</button></div>`;
+  return tabs+V.donor.don()},
+ mine(){const me=cur(),mine=S.urgent.filter(c=>c.by===me.id);return V.needy.req()+V.donor.mine()+(mine.length?`<div class="card"><h2>حالاتي العاجلة</h2>${mine.map(c=>`<p>${esc(c.name)} <span class="pill ${c.status==='verified'?'good':c.status==='rejected'?'bad':'warn'}">${c.status==='verified'?'موثقة وظاهرة':c.status==='rejected'?'مرفوضة':'قيد التحقق'}</span></p>`).join('')}</div>`:'')}
+};
+
+/* ---------- الصيدلي: حالات عاجلة، شراء المتبرعين، السجل ---------- */
+const _rx=V.pharmacist.rx,_out=V.pharmacist.out;
+V.pharmacist.rx=()=>{const cs=S.urgent.filter(c=>c.status==='pending');
+  return _rx()+`<div class="card"><h2>حالات عاجلة بانتظار التحقق</h2><div class="grid">${cs.map(c=>`<div class="item"><b>${esc(c.name)}</b><span class="muted">${esc(c.area)} · ${esc(c.note)}</span><span class="pill warn">التقرير الطبي مرفق</span>${CH_URG.map((t,i)=>chk('uk'+c.id+i,t)).join('')}<div class="acts"><button class="btn sm" onclick="A.urgOk('${c.id}',true)">تحقق وأظهر على الشجرة</button><button class="btn bad sm" onclick="A.urgOk('${c.id}',false)">رفض</button></div></div>`).join('')||'<p class="muted">لا توجد حالات بانتظار التحقق.</p>'}</div></div>`};
+A.urgOk=(id,ok)=>{const c=S.urgent.find(x=>x.id===id);if(ok&&!CH_URG.every((t,i)=>val('uk'+id+i)))return toast('أكمل بندي التحقق أولاً.');c.status=ok?'verified':'rejected';pl().reviewed++;ok?pl().approved++:pl().rejected++;log(cur().name,(ok?'وثّق':'رفض')+' حالة عاجلة');render()};
+V.pharmacist.out=()=>{const bs=S.buys.filter(b=>b.status==='paid'&&b.ph===(ui.f.myph||'p1'));
+  return _out()+`<div class="card"><h2>أدوية دفع ثمنها متبرعون</h2><p class="muted">تُسلَّم بعد التحقق من هوية المستلم وروشتته. الثمن مدفوع للصيدلية مسبقاً.</p><div class="grid">${bs.map(b=>{const n=S.needs.find(x=>x.id===b.need);return `<div class="item"><div class="top"><b>${esc(n.name)}</b><span class="pill good">مدفوع ${money(b.price)}</span></div><span class="muted">${n.qty} وحدة · ${esc(n.area)}</span>${chk('bk'+b.id,'تحققت من هوية المستلم وروشتته')}<div class="acts"><button class="btn sm" onclick="A.deliverBuy('${b.id}')">سلّم للمحتاج</button></div></div>`}).join('')||'<p class="muted">لا توجد مشتريات بانتظار التسليم.</p>'}</div></div>`};
+A.deliverBuy=id=>{const b=S.buys.find(x=>x.id===id);if(!val('bk'+id))return toast('تحقق من الهوية والروشتة أولاً.');b.status='delivered';S.funds.spent+=b.price;pl().dispensed++;log(cur().name,'سلّم دواء مشترى لمحتاج');render();toast('تم التسليم وتوثيقه في الشفافية.')};
+V.pharmacist.log=()=>{const l=pl();return `<div class="card">${phSel()}</div><div class="stats"><div class="stat"><b>${l.reviewed}</b>تمت مراجعتها</div><div class="stat"><b>${l.approved}</b>موافقات</div><div class="stat"><b>${l.rejected}</b>مرفوضة</div><div class="stat"><b>${l.dispensed}</b>تم تسليمها</div></div><div class="card scroll"><h3>آخر العمليات</h3><table><tr><th>الوقت</th><th>الفاعل</th><th>العملية</th></tr>${S.audit.filter(a=>a.who===U('u5').name).slice(0,15).map(a=>`<tr><td>${esc(a.t)}</td><td>${esc(a.who)}</td><td>${esc(a.txt)}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">لا توجد عمليات بعد.</td></tr>'}</table></div>`};
+/* ---------- الجمعية: الشفافية المالية ---------- */
+const _dash=V.charity.dash;
+V.charity.dash=()=>_dash()+`<div class="card"><h2>الشفافية المالية</h2><div class="stats"><div class="stat"><b>${S.funds.total}</b>دينار تجمّع</div><div class="stat"><b>${S.funds.spent}</b>دينار صُرف على أدوية</div><div class="stat"><b>${S.urgent.filter(c=>c.status==='verified').length}</b>حالات عاجلة موثقة</div></div><p class="muted">أي جمع للمال يتم عبر جهة مرخصة أو جمعية شريكة فقط.</p></div>`;
+/* ---------- الإدارة: القانوني والقرارات ---------- */
+const FIND=[['قانون الصيدلة (28 لسنة 1996، المعدل بـ 30 لسنة 2016)','أساس تداول الأدوية، وأي إعادة توزيع تدخل تحته'],['قرار منع الصيدليات الخاصة من قبول الأدوية بعد صرفها','أكبر عقبة: استلام صيدلية خاصة لدواء من متبرع قد يصطدم به'],['الأدوية غير المسجلة في الكويت','محظورة، فلا بد أن يكون الدواء مسجلاً'],['المخدرة والنفسية','تُستبعد تماماً'],['توصية منظمة الصحة العالمية','الأدوية غير المرغوبة تُعامل كنفايات دوائية، فلا بد من تبرير آلية الفحص'],['المرسوم بقانون 87 لسنة 2026 للعمل الخيري','لا جمع للمال بلا ترخيص، ويحظر صور المستفيدين والتبرعات المجهولة'],['الجهة المشرفة','قد تتغير اللوائح، فالمتابعة مطلوبة']];
+const RISKS=[['منع الوزارة لتبرع الأدوية','متوسط إلى عالٍ','سؤال رسمي أولاً، أو العمل عبر جمعية مرخصة'],['جمع مال بدون ترخيص','عالٍ بدون شريك','لا نجمع مالاً إلا عبر جهة مرخصة'],['ضرر من دواء أو جهاز','منخفض إلى متوسط','فحص الصيدلي وإخلاء مسؤولية وتأمين إن أمكن'],['استغلال الحالات العاجلة','متوسط','تقرير طبي ومراجعة بشرية'],['تسرب بيانات طبية','منخفض إلى متوسط','تخزين مشفّر وسياسة احتفاظ وحذف']];
+const OPEN=['صيدلي مستقل أم صيدلية مرخصة أم جمعية؟ (يحدد كل شيء في قسم الأدوية)','هل يُسمح بتبرع أدوية مصروفة من مستشفى حكومي؟','من يتحمل المسؤولية عند الضرر؟ وهل يلزم تأمين؟','أي جهة مرخصة ستجمع التبرعات؟','كيف يُوثَّق المستفيد، وما مدة الاحتفاظ ببيانات الروشتات؟','من يراجع التقارير الطبية للحالات العاجلة وكم يستغرق؟','هل شراء الزائر لدواء لمحتاج مسموح، ومن يستقبل المال؟','هل حد الصلاحية ثابت (365 يوماً) أم يختلف بنوع الدواء؟'];
+const MIN=['هل يجوز لصيدلي مرخص فحص علب أدوية مقفولة وتسليمها لمرضى بروشتة بلا مقابل؟','هل ينطبق قرار منع قبول الأدوية بعد الصرف؟ وما الاستثناءات (برنامج معتمد، جمعية مرخصة)؟','هل يمكن العمل ضمن جمعية خيرية مرخصة؟','ما حدود المسؤولية عند ضرر المريض؟','هل يمكن إعادة توزيع أدوية صُرفت من مستشفى حكومي باسم مريض؟','ما اشتراطات منصة إلكترونية تنظّم ذلك؟'];
+const tbl=(h,rows)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+V.admin.legal=()=>`<div class="notice warn">هذا الجزء نتيجة بحث عام وليس استشارة قانونية. أي نقطة فيه تحتاج تأكيداً من محامٍ أو من وزارة الصحة قبل التنفيذ.</div>
+ <div class="card"><h2>ما وجدناه</h2>${tbl(['الموضوع','الأثر على المشروع'],FIND)}</div>
+ <div class="notice bad">تناقض يجب حسمه: قيل أولاً "صيدلي يتأكد من الدواء وليس صيدلية" لتفادي قرار الصيدليات الخاصة، ثم طُلب أن يذهب المتبرع إلى صيدلية. التطبيق الحالي يعتمد صيدليات الجمعية المرخصة، وهذا يتطلب تأكيداً رسمياً.</div>
+ <div class="card"><h2>قراءة سريعة للمخاطر</h2>${tbl(['الخطر','الاحتمال','التخفيف'],RISKS)}</div>
+ <div class="card"><h2>قرارات مفتوحة قبل الإطلاق</h2>${OPEN.map((q,i)=>chk('dq'+i,q)).join('')}</div>
+ <div class="card"><h2>أسئلة لوزارة الصحة</h2><ol>${MIN.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>`;
+const _al=V.admin.alerts;
+V.admin.alerts=()=>_al()+`<div class="card"><h2>حالات عاجلة بانتظار التحقق (${S.urgent.filter(c=>c.status==='pending').length})</h2><p class="muted">يراجعها الصيدلي من تبويب الروشتات والحالات. للإدارة المتابعة فقط.</p>${S.urgent.filter(c=>c.status==='pending').map(c=>`<p>${esc(c.name)} · ${esc(c.area)}</p>`).join('')||'<span class="muted">لا يوجد.</span>'}</div>`;
+
+/* ---------- العرض ---------- */
+function render(){
+  $('#roles').innerHTML=ROLES.map(([r,l])=>`<button aria-pressed="${ui.role===r}" onclick="ui.role='${r}';render()">${l}</button>`).join('');
+  $('#who').innerHTML=ui.role==='user'?`<select aria-label="المستخدم" onchange="ui.user.user=this.value;render()">${S.users.filter(u=>u.role==='user').map(u=>`<option value="${u.id}"${ui.user.user===u.id?' selected':''}>${esc(u.name)}</option>`).join('')}</select>`:'';
+  const t=tab();
+  const nal=S.flags.length+S.urgent.filter(c=>c.status==='pending').length;const alerts=ui.role==='admin'&&nal?` (${nal})`:'';
+  $('#app').innerHTML=`<div class="tabs" role="tablist">${TABS[ui.role].map(([k,l])=>`<button role="tab" aria-selected="${k===t}" onclick="ui.tab['${ui.role}']='${k}';render()">${l}${k==='alerts'?alerts:''}</button>`).join('')}</div>${V[ui.role][t]()}`;
+}
+render();
+</script>
+</body>
+</html>
